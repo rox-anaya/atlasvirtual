@@ -49,7 +49,6 @@
             width: 100%; 
             height: 100%; 
             object-fit: cover; 
-            /* This forces the browser to focus on the bottom/center of the image so the plane isn't cropped out! */
             object-position: center 80%; 
             border-radius: inherit; 
         }
@@ -63,7 +62,7 @@
             width: 40px; 
             height: 40px; 
             cursor: pointer; 
-            z-index: 10; /* Forces buttons above the images */
+            z-index: 10; 
             color: #14213D; 
             font-size: 1.1rem;
             box-shadow: 0 4px 12px rgba(0,0,0,0.25); 
@@ -78,6 +77,45 @@
         }
         .prev-btn { left: 10px; }
         .next-btn { right: 10px; }
+
+        /* --- LIVE BOARD STYLING --- */
+        .live-board-wrapper {
+            width: 100%;
+            max-width: 1200px;
+            margin: 20px auto 25px auto;
+            padding: 2px;
+            background: #0d1527;
+            border: 2px solid #FCA311;
+            border-radius: 16px;
+            box-shadow: 
+                0 0 15px rgba(252, 163, 17, 0.3), 
+                inset 0 3px 6px rgba(255, 255, 255, 0.2), 
+                inset 0 -2px 5px rgba(0, 0, 0, 0.5);
+            overflow: hidden;
+        }
+
+        /* --- WAYPOINT RECRUITING BADGE --- */
+        .waypoint-badge-wrapper {
+            width: 100%;
+            max-width: 500px; 
+            margin: 0 auto 20px auto; 
+            padding: 15px;
+            background: rgba(20, 33, 61, 0.6);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(252, 163, 17, 0.4);
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+        }
+        .waypoint-badge-wrapper img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            transition: transform 0.3s ease;
+        }
+        .waypoint-badge-wrapper a:hover img {
+            transform: scale(1.03); 
+        }
     </style>
 </head>
 <body>
@@ -158,178 +196,187 @@
 
         <div class="spacer-md"></div>
 
-<!-- ========================================== -->
-<!-- LIVE OPERATIONS ACCORDION SECTION STARTS   -->
-<!-- ========================================== -->
-<style>
-  .live-ops-section * {
-    box-sizing: border-box;
-  }
+        <!-- ========================================== -->
+        <!-- WAYPOINT RECRUITING BADGE                  -->
+        <!-- ========================================== -->
+        <section class="waypoint-badge-wrapper reveal-on-scroll">
+            <a href="https://waypoint-live.app/va/atlas-virtual" target="_blank" rel="noopener noreferrer">
+                <img src="https://waypoint-live.app/api/va/atlas-virtual/badge.png" alt="Join us on Waypoint" />
+            </a>
+        </section>
 
-  .live-ops-section {
-    width: 100%;
-    max-width: 1200px;
-    /* Negative top margin pulls it right up against the previous block */
-    margin: -5px auto 10px auto; 
-    padding: 0 4px; 
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-  }
+        <!-- ========================================== -->
+        <!-- LIVE OPERATIONS ACCORDION SECTION STARTS   -->
+        <!-- ========================================== -->
+        <style>
+          .live-ops-section * {
+            box-sizing: border-box;
+          }
 
-  /* Compact Light Sky-Blue Frosted Glass Button */
-  .live-ops-toggle {
-    background: rgba(135, 206, 235, 0.2); 
-    backdrop-filter: blur(12px); 
-    -webkit-backdrop-filter: blur(12px); 
-    border: 1px solid rgba(135, 206, 235, 0.4); 
-    border-top: 1px solid rgba(255, 255, 255, 0.6); 
-    border-radius: 50px; 
-    padding: 10px 20px; 
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    cursor: pointer;
-    width: 100%;
-    max-width: 250px; 
-    box-shadow: 
-      0 6px 20px rgba(0, 0, 0, 0.25), 
-      inset 0 2px 4px rgba(255, 255, 255, 0.3); 
-    transition: all 0.3s ease;
-    z-index: 2;
-  }
+          .live-ops-section {
+            width: 100%;
+            max-width: 1200px;
+            margin: -5px auto 10px auto; 
+            padding: 0 4px; 
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+          }
 
-  .live-ops-toggle:hover, .live-ops-toggle.active {
-    background: rgba(135, 206, 235, 0.35);
-    border: 1px solid rgba(252, 163, 17, 0.7);
-    box-shadow: 
-      0 8px 22px rgba(252, 163, 17, 0.25), 
-      inset 0 2px 4px rgba(255, 255, 255, 0.4);
-    transform: translateY(-2px);
-  }
+          .live-ops-toggle {
+            background: rgba(135, 206, 235, 0.2); 
+            backdrop-filter: blur(12px); 
+            -webkit-backdrop-filter: blur(12px); 
+            border: 1px solid rgba(135, 206, 235, 0.4); 
+            border-top: 1px solid rgba(255, 255, 255, 0.6); 
+            border-radius: 50px; 
+            padding: 10px 20px; 
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            cursor: pointer;
+            width: 100%;
+            max-width: 250px; 
+            box-shadow: 
+              0 6px 20px rgba(0, 0, 0, 0.25), 
+              inset 0 2px 4px rgba(255, 255, 255, 0.3); 
+            transition: all 0.3s ease;
+            z-index: 2;
+          }
 
-  .live-ops-title {
-    font-size: 15px; 
-    font-weight: 800;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    margin: 0;
-  }
+          .live-ops-toggle:hover, .live-ops-toggle.active {
+            background: rgba(135, 206, 235, 0.35);
+            border: 1px solid rgba(252, 163, 17, 0.7);
+            box-shadow: 
+              0 8px 22px rgba(252, 163, 17, 0.25), 
+              inset 0 2px 4px rgba(255, 255, 255, 0.4);
+            transform: translateY(-2px);
+          }
 
-  /* LIVE text in clean white */
-  .live-text { color: #ffffff; text-shadow: 1px 1px 2px rgba(0,0,0,0.4); }
-  
-  /* OPERATIONS text changed to Dark Oxford Blue for high readability */
-  .operations-text { color: #14213D; text-shadow: 0 1px 1px rgba(255,255,255,0.5); }
+          .live-ops-title {
+            font-size: 15px; 
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin: 0;
+          }
 
-  /* Pulsing Dot */
-  .pulse-dot-small {
-    width: 8px;
-    height: 8px;
-    background-color: #ff3333;
-    border-radius: 50%;
-    box-shadow: 0 0 6px #ff3333;
-    animation: pulseSmall 1.5s infinite;
-  }
+          .live-text { color: #ffffff; text-shadow: 1px 1px 2px rgba(0,0,0,0.4); }
+          .operations-text { color: #14213D; text-shadow: 0 1px 1px rgba(255,255,255,0.5); }
 
-  @keyframes pulseSmall {
-    0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(255, 51, 51, 0.7); }
-    70% { transform: scale(1); box-shadow: 0 0 0 8px rgba(255, 51, 51, 0); }
-    100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(255, 51, 51, 0); }
-  }
+          .pulse-dot-small {
+            width: 8px;
+            height: 8px;
+            background-color: #ff3333;
+            border-radius: 50%;
+            box-shadow: 0 0 6px #ff3333;
+            animation: pulseSmall 1.5s infinite;
+          }
 
-  .chevron-icon {
-    width: 16px;
-    height: 16px;
-    fill: none;
-    stroke: #14213D;
-    stroke-width: 3;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    transition: transform 0.4s ease;
-  }
+          @keyframes pulseSmall {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(255, 51, 51, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 8px rgba(255, 51, 51, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(255, 51, 51, 0); }
+          }
 
-  .live-ops-toggle.active .chevron-icon {
-    transform: rotate(180deg);
-    stroke: #FCA311; 
-  }
+          .chevron-icon {
+            width: 16px;
+            height: 16px;
+            fill: none;
+            stroke: #14213D;
+            stroke-width: 3;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            transition: transform 0.4s ease;
+          }
 
-  .live-ops-content {
-    max-height: 0;
-    overflow: hidden;
-    transition: max-height 0.5s ease-out, opacity 0.3s ease;
-    width: 100%;
-    opacity: 0;
-    transform: translateY(-10px); 
-  }
+          .live-ops-toggle.active .chevron-icon {
+            transform: rotate(180deg);
+            stroke: #FCA311; 
+          }
 
-  .live-ops-content.active {
-    max-height: 900px;
-    opacity: 1;
-    transform: translateY(0);
-    margin-top: 10px; 
-  }
+          .live-ops-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-out, opacity 0.3s ease;
+            width: 100%;
+            opacity: 0;
+            transform: translateY(-10px); 
+          }
 
-  /* Shiny Gold Border Wrapper */
-  .map-wrapper {
-    background: #0d1527; 
-    border: 2px solid #FCA311; 
-    border-radius: 16px;
-    padding: 2px; 
-    box-shadow: 
-      0 0 15px rgba(252, 163, 17, 0.3), 
-      inset 0 3px 6px rgba(255, 255, 255, 0.2), 
-      inset 0 -2px 5px rgba(0, 0, 0, 0.5); 
-    width: 100%;
-    aspect-ratio: 16 / 9; 
-    overflow: hidden;
-  }
+          .live-ops-content.active {
+            max-height: 900px;
+            opacity: 1;
+            transform: translateY(0);
+            margin-top: 10px; 
+          }
 
-  .map-wrapper iframe {
-    width: 100%;
-    height: 100%;
-    border-radius: 14px;
-  }
-  
-  @media (max-width: 768px) {
-     .map-wrapper { aspect-ratio: 16 / 10; } 
-  }
-</style>
+          .map-wrapper {
+            background: #0d1527; 
+            border: 2px solid #FCA311; 
+            border-radius: 16px;
+            padding: 2px; 
+            box-shadow: 
+              0 0 15px rgba(252, 163, 17, 0.3), 
+              inset 0 3px 6px rgba(255, 255, 255, 0.2), 
+              inset 0 -2px 5px rgba(0, 0, 0, 0.5); 
+            width: 100%;
+            aspect-ratio: 16 / 9; 
+            overflow: hidden;
+          }
 
-<div class="live-ops-section">
-  <div class="live-ops-toggle" onclick="toggleLiveOps()">
-    <div class="pulse-dot-small"></div>
-    <h2 class="live-ops-title">
-      <span class="live-text">LIVE</span>
-      <span class="operations-text">OPERATIONS</span>
-    </h2>
-    <svg class="chevron-icon" viewBox="0 0 24 24">
-      <polyline points="6 9 12 15 18 9"></polyline>
-    </svg>
-  </div>
-  
-  <div class="live-ops-content" id="liveOpsContent">
-    <div class="map-wrapper">
-      <iframe src="https://waypoint-live.app/embed/va/atlas-virtual?hub=PANC&as=1.25" style="border:0;" title="Live flights"></iframe>
-    </div>
-  </div>
-</div>
+          .map-wrapper iframe {
+            width: 100%;
+            height: 100%;
+            border-radius: 14px;
+          }
+          
+          @media (max-width: 768px) {
+             .map-wrapper { aspect-ratio: 16 / 10; } 
+          }
+        </style>
 
-<script>
-  function toggleLiveOps() {
-    const toggleBtn = document.querySelector('.live-ops-toggle');
-    const content = document.getElementById('liveOpsContent');
-    toggleBtn.classList.toggle('active');
-    content.classList.toggle('active');
-  }
-</script>
-<!-- ========================================== -->
-<!-- LIVE OPERATIONS ACCORDION SECTION ENDS     -->
-<!-- ========================================== -->
+        <div class="live-ops-section">
+          <div class="live-ops-toggle" onclick="toggleLiveOps()">
+            <div class="pulse-dot-small"></div>
+            <h2 class="live-ops-title">
+              <span class="live-text">LIVE</span>
+              <span class="operations-text">OPERATIONS</span>
+            </h2>
+            <svg class="chevron-icon" viewBox="0 0 24 24">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </div>
+          
+          <div class="live-ops-content" id="liveOpsContent">
+            <div class="map-wrapper">
+              <iframe src="https://waypoint-live.app/embed/va/atlas-virtual?hub=PANC&as=1.25" style="border:0;" title="Live flights"></iframe>
+            </div>
+          </div>
+        </div>
+
+        <script>
+          function toggleLiveOps() {
+            const toggleBtn = document.querySelector('.live-ops-toggle');
+            const content = document.getElementById('liveOpsContent');
+            toggleBtn.classList.toggle('active');
+            content.classList.toggle('active');
+          }
+        </script>
+        <!-- ========================================== -->
+        <!-- LIVE OPERATIONS ACCORDION SECTION ENDS     -->
+        <!-- ========================================== -->
+
+        <!-- ========================================== -->
+        <!-- LIVE SPLIT-FLAP BOARD                      -->
+        <!-- ========================================== -->
+        <section class="live-board-wrapper reveal-on-scroll">
+            <iframe src="https://waypoint-live.app/embed/va/atlas-virtual?view=board" width="100%" height="350" style="border:0;border-radius:14px;display:block;" loading="lazy" title="Live flight board"></iframe>
+        </section>
 
         <!-- OUR MISSION -->
         <section class="mission-box glass-panel reveal-on-scroll">
@@ -338,7 +385,7 @@
             <p>We carry the world's cargo and passengers with discipline, precision, and professionalism. Every flight matters. Every route has purpose.</p>
         </section>
 
-        <!-- HORIZONTAL IMAGE SLIDER (Removed glass-panel class to fix the crop) -->
+        <!-- HORIZONTAL IMAGE SLIDER -->
         <section class="image-slider-container reveal-on-scroll">
             <div class="slide active">
                 <img src="https://res.cloudinary.com/dsfwafyc2/image/upload/v1786168949/Screenshot_20260802_115308_com.fds.infiniteflight_zcqzox.jpg" alt="Atlas Virtual Slide 1">
@@ -442,7 +489,6 @@
             showSlide(currentSlide);
         }
 
-        // Auto slide every 5 seconds
         setInterval(() => {
             moveSlide(1);
         }, 5000);
