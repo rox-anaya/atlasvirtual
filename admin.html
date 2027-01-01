@@ -24,11 +24,12 @@
         .btn-green { background:#22c55e; color:#052e16; padding:0.58rem 0.9rem; }
         .btn-blue { background:#3b82f6; color:#fff; padding:0.58rem 0.9rem; }
         .btn-red { background:#ef4444; color:#fff; padding:0.58rem 0.9rem; }
+        .btn-dark-red { background:#7f1d1d; color:#fecaca; border:1px solid rgba(248,113,113,0.45); padding:0.58rem 0.9rem; }
         .stack { display:flex; flex-direction:column; gap:0.85rem; }
         .app-item { background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.12); border-radius:14px; padding:1rem; }
         .app-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:0.4rem; }
         .badge { font-size:0.7rem; font-weight:800; padding:0.22rem 0.58rem; border-radius:999px; text-transform:uppercase; background:rgba(252,163,17,0.2); color:var(--gold); border:1px solid var(--gold); }
-        .actions { display:flex; flex-wrap:wrap; gap:0.5rem; margin-top:0.5rem; }
+        .actions { display:flex; flex-wrap:wrap; justify-content:center; gap:0.5rem; margin-top:0.5rem; }
         .backdrop { position:fixed; inset:0; background:rgba(0,0,0,0.45); display:none; z-index:90; }
         .drawer { position:fixed; top:0; left:-290px; bottom:0; width:270px; background:var(--navy); border-right:1px solid var(--border); padding:1.2rem; transition:left 0.22s ease; z-index:100; overflow-y:auto; }
         .drawer.open { left:0; } .backdrop.open { display:block; }
@@ -178,8 +179,14 @@
         document.getElementById('signOutBtn').onclick = async () => { await fetch('/api/admin/auth', { method:'DELETE', credentials:'same-origin' }).catch(()=>{}); location.reload(); };
         document.getElementById('refreshBtn').onclick = () => loadApplications();
 
+        function escapeAttr(val) {
+            return String(val ?? '').replace(/&/g, '&amp;').replace(/'/g, '&#39;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+        }
+
         function actionButtonsHtml(app) {
             const st = app.status || 'pending';
+            const label = escapeAttr(app.pilot_name || app.lookup_code || app.id);
+            const deleteBtn = `<button class="btn-dark-red" onclick="deleteApplication(${app.id}, '${label}')"><i class="fa-solid fa-trash"></i> Delete</button>`;
             if (st === 'pending') {
                 return `
                     <input type="text" id="reason-${app.id}" placeholder="Reject/Hold reason (optional)" style="margin-top:0.6rem;margin-bottom:0.2rem;">
@@ -187,6 +194,7 @@
                         <button class="btn-green" onclick="decide(${app.id},'accepted')">Approve</button>
                         <button class="btn-blue" onclick="decide(${app.id},'on_hold')">Hold</button>
                         <button class="btn-red" onclick="decide(${app.id},'rejected')">Reject</button>
+                        ${deleteBtn}
                     </div>`;
             }
             if (st === 'on_hold') {
@@ -195,9 +203,10 @@
                     <div class="actions">
                         <button class="btn-green" onclick="decide(${app.id},'accepted')">Approve</button>
                         <button class="btn-red" onclick="decide(${app.id},'rejected')">Reject</button>
+                        ${deleteBtn}
                     </div>`;
             }
-            return '';
+            return `<div class="actions">${deleteBtn}</div>`;
         }
 
         async function loadApplications() {
@@ -221,6 +230,39 @@
                     </div>
                 `).join('');
             } catch { stack.innerHTML = '<p class="sub" style="color:#fca5a5;">Network error.</p>'; }
+        }
+
+        async function deleteApplication(id, label) {
+            if (!confirm(`Permanently delete application for "${label}"? This cannot be undone.`)) return;
+            const notice = document.getElementById('actionNotice');
+            notice.style.color = '#e2e8f0';
+            notice.textContent = 'Deleting record...';
+            try {
+                let res = await fetch(`/api/admin/applications/${encodeURIComponent(id)}`, {
+                    method: 'DELETE',
+                    credentials: 'same-origin'
+                });
+                if (res.status === 404 || res.status === 405) {
+                    res = await fetch(`/api/admin/applications?id=${encodeURIComponent(id)}`, {
+                        method: 'DELETE',
+                        credentials: 'same-origin'
+                    });
+                }
+                const raw = await res.text();
+                let data = {};
+                try { data = JSON.parse(raw); } catch {}
+                if (!res.ok) {
+                    notice.style.color = '#fca5a5';
+                    notice.textContent = data.error || `Delete failed (${res.status}): ${raw.slice(0,120)}`;
+                    return;
+                }
+                notice.style.color = '#4ade80';
+                notice.textContent = 'Application deleted from database.';
+                loadApplications();
+            } catch (err) {
+                notice.style.color = '#fca5a5';
+                notice.textContent = `Network error: ${err.message}`;
+            }
         }
 
         async function decide(id, status) {
