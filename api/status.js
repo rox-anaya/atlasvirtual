@@ -1,8 +1,8 @@
-import { Pool } from 'pg';
+import pg from 'pg';
 
-const pool = new Pool({
+const pool = new pg.Pool({
   connectionString: process.env.DATABASE_URL,
-  ssl: { rejectUnauthorized: false }
+  ssl: { rejectUnauthorized: false },
 });
 
 export default async function handler(req, res) {
@@ -10,37 +10,38 @@ export default async function handler(req, res) {
     return res.status(405).json({ error: 'Method not allowed' });
   }
 
-  const q = String(req.query.q || '').trim().toLowerCase();
-  if (!q) {
-    return res.status(400).json({ error: 'Please enter your email or IFC name.' });
+  const code = String(req.query.id || '').trim().toUpperCase();
+  if (!code) {
+    return res.status(400).json({ error: 'Please provide an Application ID.' });
   }
 
   try {
     const { rows } = await pool.query(
-      `SELECT id, pilot_name, ifc_name, claimed_grade, ifc_verified, status, reject_reason, created_at
+      `SELECT pilot_name, lookup_code, status, lookup_active
        FROM applications
-       WHERE LOWER(email) = $1 OR LOWER(ifc_name) = $1
+       WHERE UPPER(lookup_code) = $1
        LIMIT 1`,
-      [q]
+      [code]
     );
 
-    if (rows.length === 0) {
-      return res.status(404).json({ error: 'No application found with that email or IFC name.' });
+    if (!rows.length) {
+      return res.status(404).json({ error: 'Application ID not found.' });
     }
 
     const app = rows[0];
+    if (!app.lookup_active || (app.status !== 'pending' && app.status !== 'on_hold')) {
+      return res.status(410).json({
+        error: 'This Application ID has expired because staff has already taken a final action.',
+      });
+    }
+
     return res.status(200).json({
-      id: app.id,
       pilot_name: app.pilot_name,
-      ifc_name: app.ifc_name,
-      claimed_grade: app.claimed_grade,
-      ifc_verified: app.ifc_verified,
+      application_id: app.lookup_code,
       status: app.status,
-      reject_reason: app.reject_reason || null,
-      created_at: app.created_at
     });
   } catch (err) {
-    console.error('status lookup error:', err);
-    return res.status(500).json({ error: 'Database error while checking status.' });
+    console.error('status error:', err);
+    return res.status(500).json({ error: 'Could not check status.' });
   }
 }
