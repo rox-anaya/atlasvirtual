@@ -24,11 +24,16 @@
         .btn-green { background:#22c55e; color:#052e16; padding:0.58rem 0.9rem; }
         .btn-blue { background:#3b82f6; color:#fff; padding:0.58rem 0.9rem; }
         .btn-red { background:#ef4444; color:#fff; padding:0.58rem 0.9rem; }
-        .btn-dark-red { background:#7f1d1d; color:#fecaca; border:1px solid rgba(248,113,113,0.45); padding:0.58rem 0.9rem; }
+        .btn-icon-del { background:rgba(239,68,68,0.18); color:#fca5a5; border:1px solid rgba(239,68,68,0.45); width:28px; height:28px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; font-size:0.72rem; transition:background 0.15s; }
+        .btn-icon-del:hover { background:#ef4444; color:#fff; }
         .stack { display:flex; flex-direction:column; gap:0.85rem; }
         .app-item { background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.12); border-radius:14px; padding:1rem; }
-        .app-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:0.4rem; }
-        .badge { font-size:0.7rem; font-weight:800; padding:0.22rem 0.58rem; border-radius:999px; text-transform:uppercase; background:rgba(252,163,17,0.2); color:var(--gold); border:1px solid var(--gold); }
+        .app-head { display:flex; justify-content:space-between; align-items:flex-start; gap:0.6rem; margin-bottom:0.5rem; }
+        .app-head-left { display:flex; flex-direction:column; gap:0.15rem; }
+        .app-date { font-size:0.72rem; color:var(--muted); font-weight:500; }
+        .app-head-right { display:flex; align-items:center; gap:0.4rem; flex-shrink:0; }
+        .badge { font-size:0.7rem; font-weight:800; padding:0.22rem 0.58rem; border-radius:999px; text-transform:uppercase; background:rgba(252,163,17,0.2); color:var(--gold); border:1px solid var(--gold); white-space:nowrap; }
+        .badge-deleted { background:rgba(239,68,68,0.18); color:#fca5a5; border-color:rgba(239,68,68,0.5); }
         .actions { display:flex; flex-wrap:wrap; justify-content:center; gap:0.5rem; margin-top:0.5rem; }
         .backdrop { position:fixed; inset:0; background:rgba(0,0,0,0.45); display:none; z-index:90; }
         .drawer { position:fixed; top:0; left:-290px; bottom:0; width:270px; background:var(--navy); border-right:1px solid var(--border); padding:1.2rem; transition:left 0.22s ease; z-index:100; overflow-y:auto; }
@@ -58,6 +63,7 @@
         <button class="nav-item" data-view="accepted"><i class="fa-solid fa-circle-check"></i> Accepted</button>
         <button class="nav-item" data-view="on_hold"><i class="fa-solid fa-pause"></i> Hold</button>
         <button class="nav-item" data-view="rejected"><i class="fa-solid fa-circle-xmark"></i> Rejected</button>
+        <button class="nav-item" data-view="deleted"><i class="fa-solid fa-trash-can"></i> Deleted (History)</button>
         <div class="nav-label">Staff</div>
         <button class="nav-item" data-view="staff"><i class="fa-solid fa-users-gear"></i> Staff & Roles</button>
         <div class="nav-label" id="leadAdminLabel">Admin (Lead Admin)</div>
@@ -146,7 +152,13 @@
             document.getElementById('actionNotice').textContent = '';
             if (currentView === 'staff') { document.getElementById('staffSection').style.display = 'block'; return; }
             if (currentView === 'exam') { document.getElementById('examSection').style.display = 'block'; loadExamConfig(); return; }
-            const titles = { pending:'Applications — Received', accepted:'Applications — Accepted', on_hold:'Applications — On Hold', rejected:'Applications — Rejected' };
+            const titles = {
+                pending: 'Applications — Received',
+                accepted: 'Applications — Accepted',
+                on_hold: 'Applications — On Hold',
+                rejected: 'Applications — Rejected',
+                deleted: 'Applications — Deleted (History)'
+            };
             document.getElementById('appsTitle').textContent = titles[currentView] || 'Applications';
             document.getElementById('appsSection').style.display = 'block';
             loadApplications();
@@ -183,10 +195,22 @@
             return String(val ?? '').replace(/&/g, '&amp;').replace(/'/g, '&#39;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
         }
 
+        function formatAppDate(dateStr) {
+            if (!dateStr) return '—';
+            const d = new Date(dateStr);
+            if (isNaN(d.getTime())) return String(dateStr);
+            return d.toLocaleString('en-US', {
+                month: 'short',
+                day: 'numeric',
+                year: 'numeric',
+                hour: 'numeric',
+                minute: '2-digit',
+                hour12: true
+            });
+        }
+
         function actionButtonsHtml(app) {
             const st = app.status || 'pending';
-            const label = escapeAttr(app.pilot_name || app.lookup_code || app.id);
-            const deleteBtn = `<button class="btn-dark-red" onclick="deleteApplication(${app.id}, '${label}')"><i class="fa-solid fa-trash"></i> Delete</button>`;
             if (st === 'pending') {
                 return `
                     <input type="text" id="reason-${app.id}" placeholder="Reject/Hold reason (optional)" style="margin-top:0.6rem;margin-bottom:0.2rem;">
@@ -194,7 +218,6 @@
                         <button class="btn-green" onclick="decide(${app.id},'accepted')">Approve</button>
                         <button class="btn-blue" onclick="decide(${app.id},'on_hold')">Hold</button>
                         <button class="btn-red" onclick="decide(${app.id},'rejected')">Reject</button>
-                        ${deleteBtn}
                     </div>`;
             }
             if (st === 'on_hold') {
@@ -203,10 +226,9 @@
                     <div class="actions">
                         <button class="btn-green" onclick="decide(${app.id},'accepted')">Approve</button>
                         <button class="btn-red" onclick="decide(${app.id},'rejected')">Reject</button>
-                        ${deleteBtn}
                     </div>`;
             }
-            return `<div class="actions">${deleteBtn}</div>`;
+            return '';
         }
 
         async function loadApplications() {
@@ -218,46 +240,62 @@
                 if (!res.ok) { stack.innerHTML = `<p class="sub" style="color:#fca5a5;">${data.error || 'Failed to load.'}</p>`; return; }
                 const items = data.applications || data || [];
                 if (!items.length) { stack.innerHTML = '<p class="sub">No applications in this filter.</p>'; return; }
-                stack.innerHTML = items.map(app => `
+                stack.innerHTML = items.map(app => {
+                    const st = app.status || 'pending';
+                    const isDeleted = st === 'deleted';
+                    const label = escapeAttr(app.pilot_name || app.lookup_code || app.id);
+                    const appliedDate = formatAppDate(app.created_at || app.applied_at || app.submitted_at);
+                    const badgeClass = isDeleted ? 'badge badge-deleted' : 'badge';
+                    const delBtn = !isDeleted
+                        ? `<button class="btn-icon-del" title="Move to Deleted History" onclick="deleteApplication(${app.id}, '${label}')"><i class="fa-solid fa-trash"></i></button>`
+                        : '';
+                    return `
                     <div class="app-item">
-                        <div class="app-head"><strong>${app.pilot_name || 'Pilot'}</strong><span class="badge">${(app.status||'pending').replace('_',' ')}</span></div>
+                        <div class="app-head">
+                            <div class="app-head-left">
+                                <strong>${app.pilot_name || 'Pilot'}</strong>
+                                <span class="app-date">${appliedDate}</span>
+                            </div>
+                            <div class="app-head-right">
+                                <span class="${badgeClass}">${st.replace('_',' ')}</span>
+                                ${delBtn}
+                            </div>
+                        </div>
                         <div style="font-size:0.84rem;color:#cbd5e1;line-height:1.45;">
                             ID: <code>${app.lookup_code || app.id}</code> · IFC: <strong>${app.ifc_name||'—'}</strong> · Grade: <strong>${app.claimed_grade??'—'}</strong><br>
                             Discord: ${app.discord_id||'—'} · Email: ${app.email||'—'}
                             ${app.reject_reason ? `<br><span style="color:#fca5a5;">Note: ${app.reject_reason}</span>` : ''}
                         </div>
                         ${actionButtonsHtml(app)}
-                    </div>
-                `).join('');
+                    </div>`;
+                }).join('');
             } catch { stack.innerHTML = '<p class="sub" style="color:#fca5a5;">Network error.</p>'; }
         }
 
         async function deleteApplication(id, label) {
-            if (!confirm(`Permanently delete application for "${label}"? This cannot be undone.`)) return;
+            if (!confirm(`⚠️ Warning: Move application for "${label}" to Deleted history?
+
+This will remove it from active views.`)) return;
             const notice = document.getElementById('actionNotice');
             notice.style.color = '#e2e8f0';
-            notice.textContent = 'Deleting record...';
+            notice.textContent = 'Moving to Deleted history...';
             try {
-                let res = await fetch(`/api/admin/applications/${encodeURIComponent(id)}`, {
-                    method: 'DELETE',
-                    credentials: 'same-origin'
+                const res = await fetch('/api/admin/decision', {
+                    method: 'POST',
+                    credentials: 'same-origin',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ id, status: 'deleted', reject_reason: 'Deleted by admin', send_webhook: false })
                 });
-                if (res.status === 404 || res.status === 405) {
-                    res = await fetch(`/api/admin/applications?id=${encodeURIComponent(id)}`, {
-                        method: 'DELETE',
-                        credentials: 'same-origin'
-                    });
-                }
                 const raw = await res.text();
                 let data = {};
                 try { data = JSON.parse(raw); } catch {}
                 if (!res.ok) {
                     notice.style.color = '#fca5a5';
-                    notice.textContent = data.error || `Delete failed (${res.status}): ${raw.slice(0,120)}`;
+                    notice.textContent = data.error || `Error ${res.status}: ${raw.slice(0,120)}`;
                     return;
                 }
                 notice.style.color = '#4ade80';
-                notice.textContent = 'Application deleted from database.';
+                notice.textContent = 'Moved to Deleted history.';
                 loadApplications();
             } catch (err) {
                 notice.style.color = '#fca5a5';
