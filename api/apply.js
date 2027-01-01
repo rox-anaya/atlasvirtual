@@ -7,9 +7,8 @@ const pool = new pg.Pool({
 });
 
 function generateLookupCode() {
-  const year = new Date().getUTCFullYear();
-  const rand = crypto.randomBytes(3).toString('hex').toUpperCase();
-  return `ATV-${year}-${rand}`;
+  const num = crypto.randomInt(1000, 10000);
+  return `AV-${num}`;
 }
 
 export default async function handler(req, res) {
