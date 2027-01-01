@@ -52,6 +52,8 @@ export default async function handler(req, res) {
     return res.status(201).json({ ok: true, id: row.id, application_id: row.lookup_code, status: row.status });
   } catch (err) {
     console.error('apply error:', err);
-    return res.status(500).json({ error: 'Could not save application.' });
+    return res.status(500).json({
+      error: err?.message ? `Database error: ${err.message}` : 'Could not save application.',
+    });
   }
 }
