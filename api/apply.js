@@ -29,7 +29,8 @@ export default async function handler(req, res) {
 
     const existing = await pool.query(
       `SELECT id, status, lookup_code FROM applications
-       WHERE LOWER(email) = $1 OR LOWER(ifc_name) = LOWER($2)
+       WHERE (LOWER(email) = $1 OR LOWER(ifc_name) = LOWER($2))
+         AND status != 'deleted'
        ORDER BY id DESC LIMIT 1`,
       [cleanEmail, cleanIfc]
     );
@@ -45,9 +46,9 @@ export default async function handler(req, res) {
 
     const result = await pool.query(
       `INSERT INTO applications
-        (pilot_name, email, ifc_name, discord_id, claimed_grade, status, lookup_code, lookup_active)
-       VALUES ($1, $2, $3, $4, $5, 'pending', $6, TRUE)
-       RETURNING id, lookup_code, status`,
+        (pilot_name, email, ifc_name, discord_id, claimed_grade, status, lookup_code, lookup_active, created_at)
+       VALUES ($1, $2, $3, $4, $5, 'pending', $6, TRUE, NOW())
+       RETURNING id, lookup_code, status, created_at`,
       [pilot_name.trim(), cleanEmail, cleanIfc, discord_id.trim(), grade, lookupCode]
     );
 
@@ -57,6 +58,7 @@ export default async function handler(req, res) {
       id: row.id,
       application_id: row.lookup_code,
       status: row.status,
+      created_at: row.created_at,
     });
   } catch (err) {
     console.error('apply error:', err);
