@@ -178,6 +178,28 @@
         document.getElementById('signOutBtn').onclick = async () => { await fetch('/api/admin/auth', { method:'DELETE', credentials:'same-origin' }).catch(()=>{}); location.reload(); };
         document.getElementById('refreshBtn').onclick = () => loadApplications();
 
+        function actionButtonsHtml(app) {
+            const st = app.status || 'pending';
+            if (st === 'pending') {
+                return `
+                    <input type="text" id="reason-${app.id}" placeholder="Reject/Hold reason (optional)" style="margin-top:0.6rem;margin-bottom:0.2rem;">
+                    <div class="actions">
+                        <button class="btn-green" onclick="decide(${app.id},'accepted')">Approve</button>
+                        <button class="btn-blue" onclick="decide(${app.id},'on_hold')">Hold</button>
+                        <button class="btn-red" onclick="decide(${app.id},'rejected')">Reject</button>
+                    </div>`;
+            }
+            if (st === 'on_hold') {
+                return `
+                    <input type="text" id="reason-${app.id}" placeholder="Reject reason (optional)" style="margin-top:0.6rem;margin-bottom:0.2rem;">
+                    <div class="actions">
+                        <button class="btn-green" onclick="decide(${app.id},'accepted')">Approve</button>
+                        <button class="btn-red" onclick="decide(${app.id},'rejected')">Reject</button>
+                    </div>`;
+            }
+            return '';
+        }
+
         async function loadApplications() {
             const stack = document.getElementById('appsStack');
             stack.innerHTML = '<p class="sub">Loading...</p>';
@@ -195,13 +217,7 @@
                             Discord: ${app.discord_id||'—'} · Email: ${app.email||'—'}
                             ${app.reject_reason ? `<br><span style="color:#fca5a5;">Note: ${app.reject_reason}</span>` : ''}
                         </div>
-                        ${(app.status==='pending'||app.status==='on_hold') ? `
-                        <input type="text" id="reason-${app.id}" placeholder="Reject/Hold reason (optional)" style="margin-top:0.6rem;margin-bottom:0.2rem;">
-                        <div class="actions">
-                            <button class="btn-green" onclick="decide(${app.id},'accepted')">Approve</button>
-                            <button class="btn-blue" onclick="decide(${app.id},'on_hold')">Hold</button>
-                            <button class="btn-red" onclick="decide(${app.id},'rejected')">Reject</button>
-                        </div>` : ''}
+                        ${actionButtonsHtml(app)}
                     </div>
                 `).join('');
             } catch { stack.innerHTML = '<p class="sub" style="color:#fca5a5;">Network error.</p>'; }
