@@ -11,8 +11,10 @@ export default async function handler(req, res) {
   }
 
   const code = String(req.query.id || '').trim().toUpperCase();
-  if (!code) {
-    return res.status(400).json({ error: 'Please provide an Application ID.' });
+  const ifcName = String(req.query.ifc_name || '').trim().toLowerCase();
+
+  if (!code || !ifcName) {
+    return res.status(400).json({ error: 'Please provide both IFC Name and Request ID.' });
   }
 
   try {
@@ -20,18 +22,19 @@ export default async function handler(req, res) {
       `SELECT pilot_name, lookup_code, status, lookup_active
        FROM applications
        WHERE UPPER(lookup_code) = $1
+         AND LOWER(ifc_name) = $2
        LIMIT 1`,
-      [code]
+      [code, ifcName]
     );
 
     if (!rows.length) {
-      return res.status(404).json({ error: 'Application ID not found.' });
+      return res.status(404).json({ error: 'No matching application found for that IFC Name and Request ID.' });
     }
 
     const app = rows[0];
     if (!app.lookup_active || (app.status !== 'pending' && app.status !== 'on_hold')) {
       return res.status(410).json({
-        error: 'This Application ID has expired because staff has already taken a final action.',
+        error: 'This Request ID has expired because staff has already taken a final action.',
       });
     }
 
