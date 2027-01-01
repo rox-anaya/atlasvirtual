@@ -6,165 +6,38 @@
     <title>Atlas Virtual — Admin Control</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
-        :root {
-            --navy: #0f1a33;
-            --navy-card: #162447;
-            --gold: #FCA311;
-            --border: rgba(252, 163, 17, 0.28);
-            --text: #f8fafc;
-            --muted: #94a3b8;
-            --green: #22c55e;
-            --red: #ef4444;
-            --blue: #3b82f6;
-        }
-        * { box-sizing: border-box; }
-        body {
-            margin: 0;
-            font-family: system-ui, -apple-system, sans-serif;
-            background: linear-gradient(180deg, #e8eef7 0%, #dbe6f4 100%);
-            color: var(--text);
-            min-height: 100vh;
-            padding: 1rem;
-        }
-        .topbar {
-            max-width: 720px;
-            margin: 0 auto 1rem auto;
-            background: #64748b;
-            border-radius: 999px;
-            padding: 0.55rem 1rem;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            box-shadow: 0 8px 20px rgba(15, 26, 51, 0.18);
-        }
-        .topbar-left { display: flex; align-items: center; gap: 0.6rem; }
-        .menu-btn {
-            background: rgba(15, 26, 51, 0.85);
-            color: var(--gold);
-            border: 1px solid var(--border);
-            width: 38px; height: 38px;
-            border-radius: 50%;
-            cursor: pointer;
-            font-size: 1rem;
-        }
-        .logo { height: 28px; width: auto; }
-        .role-pill {
-            font-size: 0.72rem;
-            font-weight: 800;
-            letter-spacing: 0.5px;
-            text-transform: uppercase;
-            padding: 0.35rem 0.75rem;
-            border-radius: 999px;
-            background: rgba(15, 26, 51, 0.9);
-            color: var(--gold);
-            border: 1px solid var(--gold);
-        }
-        .card {
-            max-width: 720px;
-            margin: 0 auto 1.1rem auto;
-            background: var(--navy);
-            border: 1px solid var(--border);
-            border-radius: 20px;
-            padding: 1.4rem;
-            box-shadow: 0 12px 30px rgba(15, 26, 51, 0.25);
-        }
-        h2 { margin: 0 0 0.35rem 0; color: var(--gold); font-size: 1.45rem; }
-        .sub { margin: 0 0 1rem 0; color: var(--muted); font-size: 0.88rem; }
-        input, select, textarea {
-            width: 100%;
-            padding: 0.72rem 0.85rem;
-            border-radius: 10px;
-            border: 1px solid rgba(255,255,255,0.16);
-            background: rgba(255,255,255,0.06);
-            color: var(--text);
-            font-size: 0.92rem;
-            margin-bottom: 0.7rem;
-        }
-        button {
-            cursor: pointer;
-            border: none;
-            border-radius: 10px;
-            font-weight: 700;
-            font-size: 0.9rem;
-            padding: 0.65rem 1rem;
-        }
-        .btn-gold { background: var(--gold); color: var(--navy); width: 100%; }
-        .btn-ghost { background: rgba(255,255,255,0.08); color: #fff; border: 1px solid rgba(255,255,255,0.15); }
-        .btn-green { background: var(--green); color: #052e16; }
-        .btn-blue { background: var(--blue); color: #fff; }
-        .btn-red { background: var(--red); color: #fff; }
-        .stack {
-            display: flex;
-            flex-direction: column;
-            gap: 0.95rem;
-        }
-        .app-item {
-            background: rgba(255,255,255,0.04);
-            border: 1px solid rgba(255,255,255,0.12);
-            border-radius: 14px;
-            padding: 1rem;
-        }
-        .app-head {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 0.45rem;
-        }
-        .badge {
-            font-size: 0.72rem;
-            font-weight: 800;
-            padding: 0.25rem 0.6rem;
-            border-radius: 999px;
-            text-transform: uppercase;
-            background: rgba(252,163,17,0.2);
-            color: var(--gold);
-            border: 1px solid var(--gold);
-        }
-        .actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.6rem; }
-        /* Drawer */
-        .backdrop {
-            position: fixed; inset: 0;
-            background: rgba(0,0,0,0.45);
-            display: none;
-            z-index: 90;
-        }
-        .drawer {
-            position: fixed; top: 0; left: -290px; bottom: 0; width: 270px;
-            background: var(--navy);
-            border-right: 1px solid var(--border);
-            padding: 1.2rem;
-            transition: left 0.22s ease;
-            z-index: 100;
-            overflow-y: auto;
-        }
-        .drawer.open { left: 0; }
-        .backdrop.open { display: block; }
-        .nav-group { margin-bottom: 1.1rem; }
-        .nav-label {
-            font-size: 0.72rem;
-            text-transform: uppercase;
-            letter-spacing: 0.9px;
-            color: var(--gold);
-            margin: 0 0 0.45rem 0.35rem;
-            font-weight: 800;
-        }
-        .nav-item {
-            display: flex; align-items: center; gap: 0.55rem;
-            width: 100%; text-align: left;
-            background: transparent; color: #e2e8f0;
-            padding: 0.6rem 0.75rem;
-            border-radius: 10px;
-            margin-bottom: 0.2rem;
-            font-weight: 600;
-        }
-        .nav-item:hover, .nav-item.active {
-            background: rgba(252,163,17,0.16);
-            color: var(--gold);
-        }
+        :root { --navy:#0f1a33; --gold:#FCA311; --border:rgba(252,163,17,0.28); --text:#f8fafc; --muted:#94a3b8; }
+        * { box-sizing:border-box; }
+        body { margin:0; font-family:system-ui,-apple-system,sans-serif; background:linear-gradient(180deg,#e8eef7 0%,#dbe6f4 100%); color:var(--text); min-height:100vh; padding:1rem; }
+        .topbar { max-width:720px; margin:0 auto 1rem auto; background:#64748b; border-radius:999px; padding:0.55rem 1rem; display:flex; align-items:center; justify-content:space-between; }
+        .topbar-left { display:flex; align-items:center; gap:0.6rem; }
+        .menu-btn { background:rgba(15,26,51,0.85); color:var(--gold); border:1px solid var(--border); width:38px; height:38px; border-radius:50%; cursor:pointer; }
+        .logo { height:28px; width:auto; }
+        .role-pill { font-size:0.72rem; font-weight:800; text-transform:uppercase; padding:0.35rem 0.75rem; border-radius:999px; background:rgba(15,26,51,0.9); color:var(--gold); border:1px solid var(--gold); }
+        .card { max-width:720px; margin:0 auto 1.1rem auto; background:var(--navy); border:1px solid var(--border); border-radius:20px; padding:1.35rem; }
+        h2 { margin:0 0 0.3rem 0; color:var(--gold); font-size:1.4rem; }
+        .sub { margin:0 0 0.9rem 0; color:var(--muted); font-size:0.86rem; }
+        input, select, textarea { width:100%; padding:0.68rem 0.85rem; border-radius:10px; border:1px solid rgba(255,255,255,0.16); background:rgba(255,255,255,0.06); color:var(--text); font-size:0.9rem; margin-bottom:0.6rem; }
+        button { cursor:pointer; border:none; border-radius:10px; font-weight:700; }
+        .btn-gold { background:var(--gold); color:var(--navy); width:100%; padding:0.7rem 1rem; }
+        .btn-ghost { background:rgba(255,255,255,0.08); color:#fff; border:1px solid rgba(255,255,255,0.15); padding:0.28rem 0.55rem; font-size:0.75rem; }
+        .btn-green { background:#22c55e; color:#052e16; padding:0.58rem 0.9rem; }
+        .btn-blue { background:#3b82f6; color:#fff; padding:0.58rem 0.9rem; }
+        .btn-red { background:#ef4444; color:#fff; padding:0.58rem 0.9rem; }
+        .stack { display:flex; flex-direction:column; gap:0.85rem; }
+        .app-item { background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.12); border-radius:14px; padding:1rem; }
+        .app-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:0.4rem; }
+        .badge { font-size:0.7rem; font-weight:800; padding:0.22rem 0.58rem; border-radius:999px; text-transform:uppercase; background:rgba(252,163,17,0.2); color:var(--gold); border:1px solid var(--gold); }
+        .actions { display:flex; flex-wrap:wrap; gap:0.5rem; margin-top:0.5rem; }
+        .backdrop { position:fixed; inset:0; background:rgba(0,0,0,0.45); display:none; z-index:90; }
+        .drawer { position:fixed; top:0; left:-290px; bottom:0; width:270px; background:var(--navy); border-right:1px solid var(--border); padding:1.2rem; transition:left 0.22s ease; z-index:100; overflow-y:auto; }
+        .drawer.open { left:0; } .backdrop.open { display:block; }
+        .nav-label { font-size:0.7rem; text-transform:uppercase; letter-spacing:0.9px; color:var(--gold); margin:0.9rem 0 0.4rem 0.35rem; font-weight:800; }
+        .nav-item { display:flex; align-items:center; gap:0.55rem; width:100%; text-align:left; background:transparent; color:#e2e8f0; padding:0.58rem 0.72rem; border-radius:10px; margin-bottom:0.2rem; }
+        .nav-item.active { background:rgba(252,163,17,0.16); color:var(--gold); }
     </style>
 </head>
 <body>
-
     <div class="topbar">
         <div class="topbar-left">
             <button class="menu-btn" id="openDrawerBtn" aria-label="Menu" style="display:none;"><i class="fa-solid fa-bars"></i></button>
@@ -173,113 +46,84 @@
         <span class="role-pill" id="rolePill">LOCKED</span>
     </div>
 
-    <!-- HAMBURGER DRAWER -->
     <div class="backdrop" id="backdrop"></div>
     <nav class="drawer" id="drawer">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
-            <strong style="color:var(--gold); font-size:1.05rem;">Atlas Admin</strong>
-            <button class="btn-ghost" id="closeDrawerBtn" style="padding:0.35rem 0.6rem;"><i class="fa-solid fa-xmark"></i></button>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.8rem;">
+            <strong style="color:var(--gold);">Atlas Admin</strong>
+            <button class="btn-ghost" id="closeDrawerBtn"><i class="fa-solid fa-xmark"></i></button>
         </div>
-
-        <div class="nav-group">
-            <div class="nav-label">Applications</div>
-            <button class="nav-item active" data-view="pending"><i class="fa-solid fa-inbox"></i> Received (Pending)</button>
-            <button class="nav-item" data-view="accepted"><i class="fa-solid fa-circle-check"></i> Accepted</button>
-            <button class="nav-item" data-view="on_hold"><i class="fa-solid fa-pause"></i> Hold</button>
-            <button class="nav-item" data-view="rejected"><i class="fa-solid fa-circle-xmark"></i> Rejected</button>
-        </div>
-
-        <div class="nav-group">
-            <div class="nav-label">Staff</div>
-            <button class="nav-item" data-view="staff"><i class="fa-solid fa-users-gear"></i> Staff & Roles (COO / CAO)</button>
-        </div>
-
-        <div class="nav-group" id="leadAdminNav">
-            <div class="nav-label">Admin (Lead Admin)</div>
-            <button class="nav-item" data-view="exam"><i class="fa-solid fa-stopwatch"></i> Exam Timer & Rules</button>
-        </div>
-
-        <button class="btn-ghost" id="signOutBtn" style="width:100%; margin-top:1rem;"><i class="fa-solid fa-right-from-bracket"></i> Sign Out</button>
+        <div class="nav-label">Applications</div>
+        <button class="nav-item active" data-view="pending"><i class="fa-solid fa-inbox"></i> Received (Pending)</button>
+        <button class="nav-item" data-view="accepted"><i class="fa-solid fa-circle-check"></i> Accepted</button>
+        <button class="nav-item" data-view="on_hold"><i class="fa-solid fa-pause"></i> Hold</button>
+        <button class="nav-item" data-view="rejected"><i class="fa-solid fa-circle-xmark"></i> Rejected</button>
+        <div class="nav-label">Staff</div>
+        <button class="nav-item" data-view="staff"><i class="fa-solid fa-users-gear"></i> Staff & Roles</button>
+        <div class="nav-label" id="leadAdminLabel">Admin (Lead Admin)</div>
+        <button class="nav-item" data-view="exam" id="leadAdminBtn"><i class="fa-solid fa-stopwatch"></i> Exam Timer & Rules</button>
+        <button class="btn-ghost" id="signOutBtn" style="width:100%; margin-top:1rem; padding:0.55rem;"><i class="fa-solid fa-right-from-bracket"></i> Sign Out</button>
     </nav>
 
-    <!-- LOGIN CARD -->
     <section class="card" id="loginCard">
         <h2>Staff Sign In</h2>
-        <p class="sub">Use your owner bootstrap credentials or assigned staff account.</p>
+        <p class="sub">Sign in with your owner or staff credentials.</p>
         <form id="loginForm">
-            <label>Username</label>
-            <input type="text" id="loginUser" required placeholder="owner">
-            <label>Password</label>
-            <input type="password" id="loginPass" required placeholder="••••••••">
-            <button type="submit" class="btn-gold">Sign In <i class="fa-solid fa-right-to-bracket"></i></button>
+            <input type="text" id="loginUser" required placeholder="Username (e.g. owner)">
+            <input type="password" id="loginPass" required placeholder="Password">
+            <button type="submit" class="btn-gold">Sign In</button>
             <p id="loginMsg" style="color:var(--gold); font-size:0.85rem; margin:0.6rem 0 0 0;"></p>
         </form>
     </section>
 
-    <!-- APPLICATIONS SECTION -->
     <section class="card" id="appsSection" style="display:none;">
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.65rem;">
             <div>
                 <h2 id="appsTitle">Applications — Received</h2>
-                <p class="sub" id="sessionInfo">Signed in</p>
+                <p class="sub" id="sessionInfo" style="margin:0;">Signed in</p>
             </div>
-            <div style="display:flex; align-items:center; gap:0.75rem;">
-                <label style="display:flex; align-items:center; gap:0.35rem; font-size:0.85rem; color:#e2e8f0; margin:0;">
+            <div style="display:flex; align-items:center; gap:0.5rem;">
+                <label style="display:flex; align-items:center; gap:0.3rem; font-size:0.78rem; color:#e2e8f0; margin:0;">
                     <input type="checkbox" id="webhookToggle" checked style="width:auto; margin:0;"> Discord Webhook
                 </label>
                 <button class="btn-ghost" id="refreshBtn"><i class="fa-solid fa-rotate"></i> Refresh</button>
             </div>
         </div>
+        <p id="actionNotice" style="font-size:0.84rem; margin:0 0 0.65rem 0; min-height:1rem;"></p>
         <div class="stack" id="appsStack"></div>
     </section>
 
-    <!-- STAFF SECTION -->
     <section class="card" id="staffSection" style="display:none;">
         <h2>Staff & Role Management</h2>
-        <p class="sub">Assign Reviewer, COO, or CAO permissions. Lead Admin (owner) retains full control.</p>
         <form id="addStaffForm">
             <input type="text" id="newStaffUser" required placeholder="New staff username">
             <input type="password" id="newStaffPass" required minlength="8" placeholder="Password (min 8 chars)">
             <select id="newStaffRole">
-                <option value="reviewer">Reviewer (approve/hold/reject)</option>
-                <option value="coo">COO (operations & applications)</option>
-                <option value="cao">CAO (training, staff & applications)</option>
+                <option value="reviewer">Reviewer</option>
+                <option value="coo">COO</option>
+                <option value="cao">CAO</option>
             </select>
             <button type="submit" class="btn-gold">Add Staff Account</button>
-            <p id="staffMsg" style="font-size:0.85rem; margin:0.6rem 0 0 0;"></p>
+            <p id="staffMsg" style="font-size:0.85rem; margin:0.5rem 0 0 0;"></p>
         </form>
     </section>
 
-    <!-- LEAD ADMIN EXAM CONFIG SECTION -->
     <section class="card" id="examSection" style="display:none;">
-        <h2>Exam Timer & Rules (Lead Admin)</h2>
-        <p class="sub">Only Lead Admin (owner) can update exam timer, pass marks, attempts, and questions.</p>
+        <h2>Exam Timer & Rules</h2>
         <form id="examConfigForm">
-            <label>Timer Duration (minutes)</label>
-            <input type="number" id="examDuration" min="5" max="120" value="15">
-            <label>Pass Percentage (%)</label>
-            <input type="number" id="examPass" min="50" max="100" value="75">
-            <label>Max Attempts</label>
-            <input type="number" id="examAttempts" min="1" max="5" value="2">
-            <label>Exam Rules</label>
-            <textarea id="examRules" rows="3" placeholder="Stage 1 theoretical exam rules..."></textarea>
+            <input type="number" id="examDuration" min="5" max="120" value="15" placeholder="Timer (minutes)">
+            <input type="number" id="examPass" min="50" max="100" value="75" placeholder="Pass %">
+            <input type="number" id="examAttempts" min="1" max="5" value="2" placeholder="Max attempts">
+            <textarea id="examRules" rows="3" placeholder="Exam rules..."></textarea>
             <button type="submit" class="btn-gold">Save Exam Settings</button>
-            <p id="examMsg" style="font-size:0.85rem; margin:0.6rem 0 0 0;"></p>
+            <p id="examMsg" style="font-size:0.85rem; margin:0.5rem 0 0 0;"></p>
         </form>
     </section>
 
     <script>
-        let currentUser = null;
         let currentView = 'pending';
-
         const drawer = document.getElementById('drawer');
         const backdrop = document.getElementById('backdrop');
-
-        function toggleDrawer(open) {
-            drawer.classList.toggle('open', open);
-            backdrop.classList.toggle('open', open);
-        }
-
+        const toggleDrawer = (open) => { drawer.classList.toggle('open', open); backdrop.classList.toggle('open', open); };
         document.getElementById('openDrawerBtn').onclick = () => toggleDrawer(true);
         document.getElementById('closeDrawerBtn').onclick = () => toggleDrawer(false);
         backdrop.onclick = () => toggleDrawer(false);
@@ -298,23 +142,10 @@
             document.getElementById('appsSection').style.display = 'none';
             document.getElementById('staffSection').style.display = 'none';
             document.getElementById('examSection').style.display = 'none';
-
-            if (currentView === 'staff') {
-                document.getElementById('staffSection').style.display = 'block';
-                return;
-            }
-            if (currentView === 'exam') {
-                document.getElementById('examSection').style.display = 'block';
-                loadExamConfig();
-                return;
-            }
-
-            const titles = {
-                pending: 'Applications — Received',
-                accepted: 'Applications — Accepted',
-                on_hold: 'Applications — On Hold',
-                rejected: 'Applications — Rejected'
-            };
+            document.getElementById('actionNotice').textContent = '';
+            if (currentView === 'staff') { document.getElementById('staffSection').style.display = 'block'; return; }
+            if (currentView === 'exam') { document.getElementById('examSection').style.display = 'block'; loadExamConfig(); return; }
+            const titles = { pending:'Applications — Received', accepted:'Applications — Accepted', on_hold:'Applications — On Hold', rejected:'Applications — Rejected' };
             document.getElementById('appsTitle').textContent = titles[currentView] || 'Applications';
             document.getElementById('appsSection').style.display = 'block';
             loadApplications();
@@ -326,104 +157,83 @@
             msg.textContent = 'Signing in...';
             try {
                 const res = await fetch('/api/admin/auth', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        username: document.getElementById('loginUser').value.trim(),
-                        password: document.getElementById('loginPass').value
-                    })
+                    method:'POST', credentials:'same-origin', headers:{'Content-Type':'application/json'},
+                    body:JSON.stringify({ username:document.getElementById('loginUser').value.trim(), password:document.getElementById('loginPass').value })
                 });
                 const data = await res.json();
-                if (!res.ok) {
-                    msg.textContent = data.error || 'Authentication error.';
-                    return;
-                }
-                currentUser = { username: data.username || 'owner', role: data.role || 'owner' };
+                if (!res.ok) { msg.textContent = data.error || 'Sign in failed.'; return; }
+                const role = data.role || 'owner';
+                const user = data.username || 'owner';
                 document.getElementById('loginCard').style.display = 'none';
                 document.getElementById('openDrawerBtn').style.display = 'inline-block';
-                document.getElementById('rolePill').textContent = `${currentUser.username.toUpperCase()} (${currentUser.role.toUpperCase()})`;
-                document.getElementById('sessionInfo').textContent = `Signed in as ${currentUser.username} — Role: ${currentUser.role}`;
-                document.getElementById('leadAdminNav').style.display = (currentUser.role === 'owner') ? 'block' : 'none';
+                document.getElementById('rolePill').textContent = `${user.toUpperCase()} (${role.toUpperCase()})`;
+                document.getElementById('sessionInfo').textContent = `Signed in as ${user} — Role: ${role}`;
+                const isOwner = role === 'owner';
+                document.getElementById('leadAdminLabel').style.display = isOwner ? 'block' : 'none';
+                document.getElementById('leadAdminBtn').style.display = isOwner ? 'flex' : 'none';
                 renderView();
-            } catch {
-                msg.textContent = 'Network error.';
-            }
+            } catch { msg.textContent = 'Network error.'; }
         });
 
-        document.getElementById('signOutBtn').onclick = async () => {
-            await fetch('/api/admin/auth', { method: 'DELETE' }).catch(() => {});
-            location.reload();
-        };
-
+        document.getElementById('signOutBtn').onclick = async () => { await fetch('/api/admin/auth', { method:'DELETE', credentials:'same-origin' }).catch(()=>{}); location.reload(); };
         document.getElementById('refreshBtn').onclick = () => loadApplications();
 
         async function loadApplications() {
             const stack = document.getElementById('appsStack');
             stack.innerHTML = '<p class="sub">Loading...</p>';
             try {
-                const res = await fetch(`/api/admin/applications?status=${encodeURIComponent(currentView)}`);
+                const res = await fetch(`/api/admin/applications?status=${encodeURIComponent(currentView)}`, { credentials:'same-origin' });
                 const data = await res.json();
+                if (!res.ok) { stack.innerHTML = `<p class="sub" style="color:#fca5a5;">${data.error || 'Failed to load.'}</p>`; return; }
                 const items = data.applications || data || [];
-                if (!items.length) {
-                    stack.innerHTML = '<p class="sub">No applications in this filter.</p>';
-                    return;
-                }
+                if (!items.length) { stack.innerHTML = '<p class="sub">No applications in this filter.</p>'; return; }
                 stack.innerHTML = items.map(app => `
                     <div class="app-item">
-                        <div class="app-head">
-                            <strong>${app.pilot_name || 'Pilot'}</strong>
-                            <span class="badge">${(app.status || 'pending').replace('_', ' ')}</span>
+                        <div class="app-head"><strong>${app.pilot_name || 'Pilot'}</strong><span class="badge">${(app.status||'pending').replace('_',' ')}</span></div>
+                        <div style="font-size:0.84rem;color:#cbd5e1;line-height:1.45;">
+                            ID: <code>${app.lookup_code || app.id}</code> · IFC: <strong>${app.ifc_name||'—'}</strong> · Grade: <strong>${app.claimed_grade??'—'}</strong><br>
+                            Discord: ${app.discord_id||'—'} · Email: ${app.email||'—'}
+                            ${app.reject_reason ? `<br><span style="color:#fca5a5;">Note: ${app.reject_reason}</span>` : ''}
                         </div>
-                        <div style="font-size:0.84rem; color:#cbd5e1; line-height:1.45;">
-                            ID: <code>${app.lookup_code || app.id}</code> ·
-                            IFC: <strong>${app.ifc_name || '—'}</strong> ·
-                            Grade: <strong>${app.claimed_grade ?? '—'}</strong><br>
-                            Discord: ${app.discord_id || '—'} · Email: ${app.email || '—'}
-                            ${app.reject_reason ? `<br><span style="color:#fca5a5;">Reason: ${app.reject_reason}</span>` : ''}
-                        </div>
-                        ${(app.status === 'pending' || app.status === 'on_hold') ? `
-                        <input type="text" id="reason-${app.id}" placeholder="Reject/Hold reason (optional)" style="margin-top:0.65rem; margin-bottom:0.3rem;">
+                        ${(app.status==='pending'||app.status==='on_hold') ? `
+                        <input type="text" id="reason-${app.id}" placeholder="Reject/Hold reason (optional)" style="margin-top:0.6rem;margin-bottom:0.2rem;">
                         <div class="actions">
-                            <button class="btn-green" onclick="decide(${app.id}, 'accepted')">Approve</button>
-                            <button class="btn-blue" onclick="decide(${app.id}, 'on_hold')">Hold</button>
-                            <button class="btn-red" onclick="decide(${app.id}, 'rejected')">Reject</button>
+                            <button class="btn-green" onclick="decide(${app.id},'accepted')">Approve</button>
+                            <button class="btn-blue" onclick="decide(${app.id},'on_hold')">Hold</button>
+                            <button class="btn-red" onclick="decide(${app.id},'rejected')">Reject</button>
                         </div>` : ''}
                     </div>
                 `).join('');
-            } catch {
-                stack.innerHTML = '<p class="sub" style="color:#fca5a5;">Could not load applications.</p>';
-            }
+            } catch { stack.innerHTML = '<p class="sub" style="color:#fca5a5;">Network error.</p>'; }
         }
 
         async function decide(id, status) {
+            const notice = document.getElementById('actionNotice');
             const reasonEl = document.getElementById(`reason-${id}`);
             const sendWebhook = document.getElementById('webhookToggle').checked;
+            notice.style.color = '#e2e8f0';
+            notice.textContent = 'Saving...';
             try {
                 const res = await fetch('/api/admin/decision', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        id,
-                        status,
-                        reject_reason: reasonEl ? reasonEl.value.trim() : '',
-                        send_webhook: sendWebhook
-                    })
+                    method:'POST', credentials:'same-origin', headers:{'Content-Type':'application/json'},
+                    body:JSON.stringify({ id, status, reject_reason: reasonEl ? reasonEl.value.trim() : '', send_webhook: sendWebhook })
                 });
-                if (res.ok) loadApplications();
-            } catch {}
+                const raw = await res.text();
+                let data = {};
+                try { data = JSON.parse(raw); } catch {}
+                if (!res.ok) { notice.style.color = '#fca5a5'; notice.textContent = data.error || `Error ${res.status}: ${raw.slice(0,120)}`; return; }
+                notice.style.color = '#4ade80';
+                notice.textContent = `Updated to ${status.replace('_',' ')}.`;
+                loadApplications();
+            } catch (err) { notice.style.color = '#fca5a5'; notice.textContent = `Network error: ${err.message}`; }
         }
 
         document.getElementById('addStaffForm').addEventListener('submit', async (e) => {
             e.preventDefault();
             const msg = document.getElementById('staffMsg');
             const res = await fetch('/api/admin/staff', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                    username: document.getElementById('newStaffUser').value.trim(),
-                    password: document.getElementById('newStaffPass').value,
-                    role: document.getElementById('newStaffRole').value
-                })
+                method:'POST', credentials:'same-origin', headers:{'Content-Type':'application/json'},
+                body:JSON.stringify({ username:document.getElementById('newStaffUser').value.trim(), password:document.getElementById('newStaffPass').value, role:document.getElementById('newStaffRole').value })
             });
             const data = await res.json();
             msg.style.color = res.ok ? '#4ade80' : '#fca5a5';
@@ -432,31 +242,21 @@
         });
 
         async function loadExamConfig() {
-            const msg = document.getElementById('examMsg');
-            msg.textContent = '';
-            try {
-                const res = await fetch('/api/admin/exam');
-                if (!res.ok) return;
-                const data = await res.json();
-                if (data.duration_mins) document.getElementById('examDuration').value = data.duration_mins;
-                if (data.pass_percent) document.getElementById('examPass').value = data.pass_percent;
-                if (data.max_attempts) document.getElementById('examAttempts').value = data.max_attempts;
-                if (data.rules_text) document.getElementById('examRules').value = data.rules_text;
-            } catch {}
+            const res = await fetch('/api/admin/exam', { credentials:'same-origin' }).catch(()=>null);
+            if (!res || !res.ok) return;
+            const data = await res.json();
+            if (data.duration_mins) document.getElementById('examDuration').value = data.duration_mins;
+            if (data.pass_percent) document.getElementById('examPass').value = data.pass_percent;
+            if (data.max_attempts) document.getElementById('examAttempts').value = data.max_attempts;
+            if (data.rules_text) document.getElementById('examRules').value = data.rules_text;
         }
 
         document.getElementById('examConfigForm').addEventListener('submit', async (e) => {
             e.preventDefault();
             const msg = document.getElementById('examMsg');
             const res = await fetch('/api/admin/exam', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                    duration_mins: Number(document.getElementById('examDuration').value),
-                    pass_percent: Number(document.getElementById('examPass').value),
-                    max_attempts: Number(document.getElementById('examAttempts').value),
-                    rules_text: document.getElementById('examRules').value.trim()
-                })
+                method:'POST', credentials:'same-origin', headers:{'Content-Type':'application/json'},
+                body:JSON.stringify({ duration_mins:Number(document.getElementById('examDuration').value), pass_percent:Number(document.getElementById('examPass').value), max_attempts:Number(document.getElementById('examAttempts').value), rules_text:document.getElementById('examRules').value.trim() })
             });
             msg.style.color = res.ok ? '#4ade80' : '#fca5a5';
             msg.textContent = res.ok ? 'Exam settings saved.' : 'Could not save exam settings.';

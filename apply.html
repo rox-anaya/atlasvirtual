@@ -3,21 +3,33 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    
     <title>Apply for Pilot | Atlas Virtual</title>
-    
-    <!-- Anti-Cache Meta Tags -->
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-    <meta http-equiv="Pragma" content="no-cache">
-    <meta http-equiv="Expires" content="0">
-    
     <link rel="manifest" href="manifest.json">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="style.css?v=2.1">
+    <link rel="stylesheet" href="style.css?v=2.2">
+    <style>
+        .av-card {
+            padding: 1.6rem 1.35rem;
+            margin-bottom: 1.25rem;
+            background: #14213d;
+            border: 1px solid rgba(252, 163, 17, 0.45);
+            border-radius: 18px;
+            color: #f8fafc;
+        }
+        .av-card p, .av-card label { color: #e2e8f0 !important; }
+        .av-title { color: #FCA311 !important; font-weight: 800; text-align: center; margin: 0 0 0.35rem 0; }
+        .av-sub-white { color: #f8fafc !important; font-size: 0.82rem; opacity: 0.9; text-align: center; margin: 0 0 1.1rem 0; }
+        .av-note { color: #fde68a !important; font-size: 0.84rem; text-align: center; margin: 0.2rem 0; font-weight: 600; }
+        .av-input {
+            width: 100%; padding: 0.72rem 0.85rem; border-radius: 10px;
+            border: 1px solid rgba(255,255,255,0.22); background: rgba(255,255,255,0.08);
+            color: #fff; box-sizing: border-box;
+        }
+        .av-form { display: flex; flex-direction: column; gap: 0.85rem; max-width: 500px; margin: 0 auto; }
+    </style>
 </head>
 <body>
-
-    <!-- TUBE SHAPE HEADER -->
     <header class="tube-header">
         <div class="logo-container">
             <img src="https://res.cloudinary.com/dsfwafyc2/image/upload/v1783704335/Picsart_26-07-09_09-13-49-532_cerqdw.png" alt="Atlas Virtual Logo" class="header-logo">
@@ -27,272 +39,171 @@
         </button>
     </header>
 
-    <!-- MAIN CONTENT -->
-    <main style="margin-top: 120px;">
-        
-        <!-- PAGE INTRO -->
-        <div class="reveal-on-scroll" style="text-align: center; margin-bottom: 2.5rem;">
+    <main style="margin-top: 110px; margin-bottom: 1.5rem;">
+        <div style="text-align: center; margin-bottom: 2rem;">
             <h3 class="sub-heading" style="color: var(--color-gold);">Ready to Fly?</h3>
-            <h2 class="section-title" style="color: var(--color-gold); font-size: 2.2rem; margin-bottom: 0.5rem;">Join Atlas Virtual</h2>
-            <p style="color: #4A5568; font-size: 1.05rem; max-width: 800px; margin: 0 auto;">
-                Think you have what it takes? Check the requirements and submit your application below.
+            <h2 class="section-title" style="color: var(--color-gold); font-size: 2.1rem; margin-bottom: 0.4rem;">Join Atlas Virtual</h2>
+            <p style="color: #4A5568; font-size: 1rem; max-width: 800px; margin: 0 auto;">
+                Check the requirements and submit your application below.
             </p>
         </div>
 
-        <!-- PILOT REQUIREMENTS SECTION -->
-        <h2 class="section-title reveal-on-scroll" style="text-align: left; padding-left: 0.5rem; margin-bottom: 1.5rem;">Pilot Requirements</h2>
-        
-        <div class="operations-list reveal-on-scroll" style="margin-bottom: 3rem;">
-            <div class="op-card">
-                <span class="op-number">01</span>
-                <i class="fa-solid fa-child-reaching op-icon"></i>
-                <span class="op-text">Minimum age — 13 years old (per IFC rules)</span>
-            </div>
-            <div class="op-card">
-                <span class="op-number">02</span>
-                <i class="fa-brands fa-discourse op-icon"></i>
-                <span class="op-text">Trust Level — Active member of the Infinite Flight Community (IFC)</span>
-            </div>
-            <div class="op-card">
-                <span class="op-number">03</span>
-                <i class="fa-solid fa-gauge-high op-icon"></i>
-                <span class="op-text">Flight Grade — Grade 3 or above in Infinite Flight</span>
-            </div>
-            <div class="op-card">
-                <span class="op-number">04</span>
-                <i class="fa-solid fa-id-card op-icon"></i>
-                <span class="op-text">Subscription — Must own a legal copy of Infinite Flight Pro</span>
-            </div>
-            <div class="op-card">
-                <span class="op-number">05</span>
-                <i class="fa-solid fa-plane-up op-icon"></i>
-                <span class="op-text">Activity — Minimum 1 flight per month to stay active in the VA</span>
-            </div>
-            <div class="op-card">
-                <span class="op-number">06</span>
-                <i class="fa-solid fa-shield-halved op-icon"></i>
-                <span class="op-text">Must NOT be on the IFVARB Blacklist or Watchlist</span>
-            </div>
+        <h2 class="section-title" style="text-align: left; padding-left: 0.5rem; margin-bottom: 1.2rem;">Pilot Requirements</h2>
+        <div class="operations-list" style="margin-bottom: 2.2rem;">
+            <div class="op-card"><span class="op-number">01</span><i class="fa-solid fa-child-reaching op-icon"></i><span class="op-text">Minimum age — 13 years old (per IFC rules)</span></div>
+            <div class="op-card"><span class="op-number">02</span><i class="fa-brands fa-discourse op-icon"></i><span class="op-text">Trust Level — Active member of the Infinite Flight Community (IFC)</span></div>
+            <div class="op-card"><span class="op-number">03</span><i class="fa-solid fa-gauge-high op-icon"></i><span class="op-text">Flight Grade — Grade 3 or above in Infinite Flight</span></div>
+            <div class="op-card"><span class="op-number">04</span><i class="fa-solid fa-id-card op-icon"></i><span class="op-text">Subscription — Must own a legal copy of Infinite Flight Pro</span></div>
+            <div class="op-card"><span class="op-number">05</span><i class="fa-solid fa-plane-up op-icon"></i><span class="op-text">Activity — Minimum 1 flight per month to stay active in the VA</span></div>
+            <div class="op-card"><span class="op-number">06</span><i class="fa-solid fa-shield-halved op-icon"></i><span class="op-text">Must NOT be on the IFVARB Blacklist or Watchlist</span></div>
         </div>
 
-        <!-- REAL DATABASE APPLICATION FORM -->
-        <div class="glass-panel reveal-on-scroll" id="applicationFormBox" style="padding: 2rem 1.5rem; margin-bottom: 2rem; background: rgba(20, 33, 61, 0.9); border: 1px solid rgba(252, 163, 17, 0.4); color: #ffffff;">
-            <h3 style="font-size: 1.5rem; font-weight: 800; color: #FCA311; margin-bottom: 0.4rem; text-align: center;">Pilot Application</h3>
-            <p style="color: #cbd5e1; font-size: 0.95rem; text-align: center; margin-bottom: 1.5rem;">
-                Submit your details below. You will receive a Request ID to track your application status.
-            </p>
+        <div class="av-card" id="applicationFormBox">
+            <h3 class="av-title" style="font-size: 1.45rem;">Pilot Application</h3>
+            <p class="av-sub-white">Submit your details below to get a Request ID.</p>
 
-            <form id="pilotApplyForm" style="display: flex; flex-direction: column; gap: 1rem; max-width: 500px; margin: 0 auto;">
+            <form id="pilotApplyForm" class="av-form">
                 <div>
-                    <label style="display: block; font-size: 0.85rem; margin-bottom: 0.3rem; color: #e2e8f0;">Full Name / Pilot Name</label>
-                    <input type="text" name="pilot_name" required placeholder="e.g. Ravikumar" style="width: 100%; padding: 0.75rem; border-radius: 10px; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.08); color: #fff; box-sizing: border-box;">
+                    <label style="display:block; font-size:0.84rem; margin-bottom:0.25rem;">Full Name / Pilot Name</label>
+                    <input class="av-input" type="text" name="pilot_name" required placeholder="e.g. Ravikumar">
+                </div>
+                <div>
+                    <label style="display:block; font-size:0.84rem; margin-bottom:0.25rem;">Email Address</label>
+                    <input class="av-input" type="email" name="email" required placeholder="you@example.com">
+                </div>
+                <div>
+                    <label style="display:block; font-size:0.84rem; margin-bottom:0.25rem;">IFC Username</label>
+                    <input class="av-input" type="text" name="ifc_name" required placeholder="Your IFC username">
+                </div>
+                <div>
+                    <label style="display:block; font-size:0.84rem; margin-bottom:0.25rem;">Discord ID</label>
+                    <input class="av-input" type="text" name="discord_id" required placeholder="e.g. 1177201203348766781">
+                </div>
+                <div>
+                    <label style="display:block; font-size:0.84rem; margin-bottom:0.25rem;">Infinite Flight Grade (Minimum 3)</label>
+                    <input class="av-input" type="number" name="claimed_grade" min="3" max="5" required placeholder="3">
                 </div>
 
-                <div>
-                    <label style="display: block; font-size: 0.85rem; margin-bottom: 0.3rem; color: #e2e8f0;">Email Address</label>
-                    <input type="email" name="email" required placeholder="you@example.com" style="width: 100%; padding: 0.75rem; border-radius: 10px; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.08); color: #fff; box-sizing: border-box;">
-                </div>
+                <div class="av-note">Don't forget to save your Request ID after submitting.</div>
 
-                <div>
-                    <label style="display: block; font-size: 0.85rem; margin-bottom: 0.3rem; color: #e2e8f0;">IFC Username</label>
-                    <input type="text" name="ifc_name" required placeholder="Your Infinite Flight Community username" style="width: 100%; padding: 0.75rem; border-radius: 10px; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.08); color: #fff; box-sizing: border-box;">
-                </div>
-
-                <div>
-                    <label style="display: block; font-size: 0.85rem; margin-bottom: 0.3rem; color: #e2e8f0;">Discord ID</label>
-                    <input type="text" name="discord_id" required placeholder="e.g. 123456789012345678" style="width: 100%; padding: 0.75rem; border-radius: 10px; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.08); color: #fff; box-sizing: border-box;">
-                </div>
-
-                <div>
-                    <label style="display: block; font-size: 0.85rem; margin-bottom: 0.3rem; color: #e2e8f0;">Infinite Flight Grade (Minimum 3)</label>
-                    <input type="number" name="claimed_grade" min="3" max="5" required placeholder="3" style="width: 100%; padding: 0.75rem; border-radius: 10px; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.08); color: #fff; box-sizing: border-box;">
-                </div>
-
-                <p style="font-size: 0.82rem; color: #fde68a; text-align: center; margin: 0;">
-                    <i class="fa-solid fa-circle-info"></i> <strong>Note:</strong> Don't forget to save your Request ID after submitting!
-                </p>
-
-                <button type="submit" id="applySubmitBtn" class="btn-primary glass-btn" style="width: 100%; margin-top: 0.25rem; cursor: pointer;">
+                <button type="submit" id="applySubmitBtn" class="btn-primary glass-btn" style="width:100%; margin-top:0.2rem; cursor:pointer;">
                     Submit Application <i class="fa-solid fa-paper-plane"></i>
                 </button>
-
-                <p id="applyMessage" style="text-align: center; font-size: 0.9rem; margin: 0.5rem 0 0 0; min-height: 1.2rem;"></p>
+                <p id="applyMessage" style="text-align:center; font-size:0.9rem; margin:0.25rem 0 0 0; min-height:1rem;"></p>
             </form>
 
-            <!-- REQUEST ID RECEIPT (SHOWN AFTER SUBMIT) -->
-            <div id="receiptBox" style="display: none; max-width: 500px; margin: 1.2rem auto 0 auto; padding: 1.1rem; border-radius: 12px; background: rgba(252, 163, 17, 0.12); border: 1px solid #FCA311; text-align: center;">
-                <div style="font-size: 0.8rem; color: #cbd5e1; text-transform: uppercase; letter-spacing: 0.8px;">Your Request ID</div>
-                <div style="display: flex; align-items: center; justify-content: center; gap: 0.5rem; margin: 0.5rem 0;">
-                    <code id="receiptCode" style="font-size: 1.2rem; font-weight: 800; color: #FCA311; background: rgba(0,0,0,0.3); padding: 0.35rem 0.8rem; border-radius: 8px; letter-spacing: 1px;">—</code>
-                    <button type="button" id="copyIdBtn" style="padding: 0.35rem 0.65rem; font-size: 0.75rem; font-weight: 700; border-radius: 8px; border: 1px solid #FCA311; background: rgba(252,163,17,0.2); color: #fff; cursor: pointer;">
-                        <i class="fa-regular fa-copy"></i> Copy
-                    </button>
+            <div id="receiptBox" style="display:none; max-width:500px; margin:0.9rem auto 0 auto; padding:1rem; border-radius:12px; background:rgba(252,163,17,0.14); border:1px solid #FCA311; text-align:center;">
+                <div style="font-size:0.78rem; color:#e2e8f0; text-transform:uppercase;">Your Request ID</div>
+                <div style="display:flex; align-items:center; justify-content:center; gap:0.5rem; margin:0.45rem 0;">
+                    <code id="receiptCode" style="font-size:1.15rem; font-weight:800; color:#FCA311; background:rgba(0,0,0,0.35); padding:0.3rem 0.7rem; border-radius:8px;">—</code>
+                    <button type="button" id="copyIdBtn" style="padding:0.3rem 0.6rem; font-size:0.75rem; font-weight:700; border-radius:8px; border:1px solid #FCA311; background:rgba(252,163,17,0.25); color:#fff; cursor:pointer;">Copy</button>
                 </div>
-                <p style="font-size: 0.8rem; color: #fde68a; margin: 0.4rem 0 0 0; line-height: 1.4;">
-                    <strong>Important:</strong> Don't forget to save your Request ID. It stays active only until staff takes a final action (Approve or Reject).
-                </p>
+                <div class="av-note">Active only until staff takes a final action (Approve or Reject).</div>
             </div>
         </div>
 
-        <!-- SEPARATE STATUS CHECKER BOX -->
-        <div class="glass-panel reveal-on-scroll" style="padding: 1.75rem 1.5rem; margin-bottom: 2.5rem; background: rgba(20, 33, 61, 0.9); border: 1px solid rgba(252, 163, 17, 0.4); color: #ffffff;">
-            <h3 style="font-size: 1.3rem; font-weight: 800; color: #FCA311; margin-bottom: 0.35rem; text-align: center;">Already applied? Need to check status</h3>
-            <p style="color: #cbd5e1; font-size: 0.9rem; text-align: center; margin-bottom: 1.25rem;">
-                Please fill your <strong>IFC Name</strong> and <strong>Request ID</strong> (provided when you applied).
-            </p>
-
-            <form id="statusCheckForm" style="display: flex; flex-direction: column; gap: 0.85rem; max-width: 500px; margin: 0 auto;">
-                <div>
-                    <label style="display: block; font-size: 0.82rem; margin-bottom: 0.25rem; color: #e2e8f0;">IFC Name</label>
-                    <input type="text" id="statusIfcInput" required placeholder="Your IFC username" style="width: 100%; padding: 0.7rem 0.85rem; border-radius: 10px; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.08); color: #fff; box-sizing: border-box;">
-                </div>
-                <div>
-                    <label style="display: block; font-size: 0.82rem; margin-bottom: 0.25rem; color: #e2e8f0;">Request ID</label>
-                    <input type="text" id="statusIdInput" required placeholder="e.g. AV-4829" style="width: 100%; padding: 0.7rem 0.85rem; border-radius: 10px; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.08); color: #fff; box-sizing: border-box; text-transform: uppercase;">
-                </div>
-                <button type="submit" id="statusCheckBtn" class="btn-primary glass-btn" style="width: 100%; cursor: pointer;">
-                    Check Status <i class="fa-solid fa-magnifying-glass"></i>
-                </button>
+        <div class="av-card">
+            <h3 class="av-title" style="font-size:1.25rem;">Already applied?</h3>
+            <p class="av-sub-white">Need to check status</p>
+            <form id="statusCheckForm" class="av-form">
+                <input class="av-input" type="text" id="statusIfcInput" required placeholder="IFC Name">
+                <input class="av-input" type="text" id="statusIdInput" required placeholder="Request ID (e.g. AV-4829)" style="text-transform:uppercase;">
+                <button type="submit" id="statusCheckBtn" class="btn-primary glass-btn" style="width:100%; cursor:pointer;">Check Status</button>
             </form>
-            <div id="statusResult" style="max-width: 500px; margin: 1rem auto 0 auto; text-align: center; font-size: 0.92rem; min-height: 1.2rem;"></div>
+            <div id="statusResult" style="max-width:500px; margin:0.85rem auto 0 auto; text-align:center; font-size:0.9rem;"></div>
         </div>
-
-        <script>
-            document.getElementById('pilotApplyForm').addEventListener('submit', async (e) => {
-                e.preventDefault();
-                const btn = document.getElementById('applySubmitBtn');
-                const msg = document.getElementById('applyMessage');
-                const receiptBox = document.getElementById('receiptBox');
-                const receiptCode = document.getElementById('receiptCode');
-                const form = e.target;
-
-                btn.disabled = true;
-                msg.style.color = '#e2e8f0';
-                msg.textContent = 'Submitting...';
-                receiptBox.style.display = 'none';
-
-                const payload = {
-                    pilot_name: form.pilot_name.value.trim(),
-                    email: form.email.value.trim(),
-                    ifc_name: form.ifc_name.value.trim(),
-                    discord_id: form.discord_id.value.trim(),
-                    claimed_grade: Number(form.claimed_grade.value)
-                };
-
-                try {
-                    const res = await fetch('/api/apply', {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify(payload)
-                    });
-                    const data = await res.json();
-
-                    if (res.ok) {
-                        msg.style.color = '#4ade80';
-                        msg.textContent = 'Application submitted successfully!';
-                        if (data.application_id) {
-                            receiptCode.textContent = data.application_id;
-                            receiptBox.style.display = 'block';
-                            document.getElementById('statusIfcInput').value = payload.ifc_name;
-                            document.getElementById('statusIdInput').value = data.application_id;
-                        }
-                        form.reset();
-                    } else {
-                        msg.style.color = '#f87171';
-                        msg.textContent = data.error || 'Could not submit application.';
-                    }
-                } catch {
-                    msg.style.color = '#f87171';
-                    msg.textContent = 'Network error. Please try again.';
-                } finally {
-                    btn.disabled = false;
-                }
-            });
-
-            document.getElementById('copyIdBtn').addEventListener('click', async () => {
-                const code = document.getElementById('receiptCode').textContent.trim();
-                const btn = document.getElementById('copyIdBtn');
-                try {
-                    await navigator.clipboard.writeText(code);
-                    btn.innerHTML = '<i class="fa-solid fa-check"></i> Copied';
-                    setTimeout(() => { btn.innerHTML = '<i class="fa-regular fa-copy"></i> Copy'; }, 2000);
-                } catch {
-                    btn.textContent = 'Select & Copy';
-                }
-            });
-
-            document.getElementById('statusCheckForm').addEventListener('submit', async (e) => {
-                e.preventDefault();
-                const btn = document.getElementById('statusCheckBtn');
-                const resultBox = document.getElementById('statusResult');
-                const ifc = document.getElementById('statusIfcInput').value.trim();
-                const id = document.getElementById('statusIdInput').value.trim().toUpperCase();
-
-                btn.disabled = true;
-                resultBox.innerHTML = '<span style="color:#cbd5e1;">Checking...</span>';
-
-                try {
-                    const res = await fetch(`/api/status?id=${encodeURIComponent(id)}&ifc_name=${encodeURIComponent(ifc)}`);
-                    const data = await res.json();
-                    if (!res.ok) {
-                        resultBox.innerHTML = `<span style="color:#fca5a5; font-weight:600;">${data.error || 'Not found or expired.'}</span>`;
-                        return;
-                    }
-                    const status = (data.status || 'pending').toUpperCase().replace('_', ' ');
-                    const badgeColor = status === 'ON HOLD' ? '#60a5fa' : '#FCA311';
-                    resultBox.innerHTML = `
-                        <div style="padding:0.85rem; border-radius:10px; background:rgba(255,255,255,0.06); border:1px solid ${badgeColor};">
-                            <div style="font-size:0.82rem; color:#cbd5e1; margin-bottom:0.3rem;">${data.pilot_name || ifc} · ${data.application_id || id}</div>
-                            <span style="display:inline-block; padding:0.25rem 0.85rem; border-radius:999px; font-weight:800; background:${badgeColor}; color:#0f1a33;">${status}</span>
-                        </div>
-                    `;
-                } catch {
-                    resultBox.innerHTML = '<span style="color:#fca5a5;">Network error. Please try again.</span>';
-                } finally {
-                    btn.disabled = false;
-                }
-            });
-        </script>
-        
     </main>
 
-    <!-- FOOTER -->
     <footer class="glass-footer">
         <div class="footer-grid">
-            <div class="footer-brand">
-                <img src="https://res.cloudinary.com/dsfwafyc2/image/upload/v1783704335/Picsart_26-07-09_09-13-49-532_cerqdw.png" alt="Atlas Virtual Logo" class="footer-logo">
-            </div>
-            <div class="footer-nav">
-                <h4>Navigation</h4>
-                <ul>
-                    <li><a href="index.html">Home</a></li>
-                    <li><a href="about.html">About Us</a></li>
-                    <li><a href="fleet.html">Fleet</a></li>
-                    <li><a href="staff.html">Staff</a></li>
-                    <li><a href="event.html">Events</a></li>
-                    <li><a href="routes.html">Routes</a></li>
-                    <li><a href="rank.html">Ranks</a></li>
-                    <li><a href="training.html">Training</a></li>
-                    <li><a href="apply.html">Apply</a></li>
-                </ul>
-            </div>
-            <div class="footer-community">
-                <h4>Community</h4>
-                <ul>
-                    <li><a href="https://community.infiniteflight.com/" target="_blank"><i class="fa-brands fa-discourse"></i> IFC Forum</a></li>
-                    <li><a href="https://community.infiniteflight.com/t/atlas-virtual-home-of-the-giants-official-thread"><i class="fa-solid fa-comments"></i> IFC Thread</a></li>
-                </ul>
-            </div>
+            <div class="footer-brand"><img src="https://res.cloudinary.com/dsfwafyc2/image/upload/v1783704335/Picsart_26-07-09_09-13-49-532_cerqdw.png" alt="Atlas Virtual Logo" class="footer-logo"></div>
+            <div class="footer-nav"><h4>Navigation</h4><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About Us</a></li><li><a href="fleet.html">Fleet</a></li><li><a href="staff.html">Staff</a></li><li><a href="event.html">Events</a></li><li><a href="routes.html">Routes</a></li><li><a href="rank.html">Ranks</a></li><li><a href="training.html">Training</a></li><li><a href="apply.html">Apply</a></li></ul></div>
+            <div class="footer-community"><h4>Community</h4><ul><li><a href="https://community.infiniteflight.com/" target="_blank"><i class="fa-brands fa-discourse"></i> IFC Forum</a></li><li><a href="https://community.infiniteflight.com/t/atlas-virtual-home-of-the-giants-official-thread"><i class="fa-solid fa-comments"></i> IFC Thread</a></li></ul></div>
         </div>
-
         <div class="footer-bottom">
             <p class="copyright-text">© 2026 Atlas Virtual — Built for the Infinite Flight Community</p>
-            <p class="disclaimer copyright-text">Atlas Virtual is in no way related to the real-world Atlas Air. All trademarks and logos remain the property of their respective owners.</p>
+            <p class="disclaimer copyright-text">Atlas Virtual is in no way related to the real-world Atlas Air.</p>
             <hr class="pride-divider">
             <p class="kannadiga-pride">Proudly Indian & Kannadiga <i class="fa-solid fa-flag text-gold"></i></p>
         </div>
     </footer>
 
     <script src="app.js"></script>
+    <script>
+        document.getElementById('pilotApplyForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = document.getElementById('applySubmitBtn');
+            const msg = document.getElementById('applyMessage');
+            const receiptBox = document.getElementById('receiptBox');
+            const form = e.target;
+            btn.disabled = true;
+            msg.style.color = '#e2e8f0';
+            msg.textContent = 'Submitting...';
+            receiptBox.style.display = 'none';
+
+            const payload = {
+                pilot_name: form.pilot_name.value.trim(),
+                email: form.email.value.trim().toLowerCase(),
+                ifc_name: form.ifc_name.value.trim(),
+                discord_id: form.discord_id.value.trim(),
+                claimed_grade: Number(form.claimed_grade.value)
+            };
+
+            try {
+                const res = await fetch('/api/apply', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                const data = await res.json();
+                if (!res.ok) {
+                    msg.style.color = '#f87171';
+                    msg.textContent = data.error || 'Could not submit application.';
+                    return;
+                }
+                msg.style.color = '#4ade80';
+                msg.textContent = 'Application submitted!';
+                if (data.application_id) {
+                    document.getElementById('receiptCode').textContent = data.application_id;
+                    receiptBox.style.display = 'block';
+                    document.getElementById('statusIfcInput').value = payload.ifc_name;
+                    document.getElementById('statusIdInput').value = data.application_id;
+                }
+                form.reset();
+            } catch {
+                msg.style.color = '#f87171';
+                msg.textContent = 'Network error.';
+            } finally {
+                btn.disabled = false;
+            }
+        });
+
+        document.getElementById('copyIdBtn').addEventListener('click', async () => {
+            const code = document.getElementById('receiptCode').textContent.trim();
+            const btn = document.getElementById('copyIdBtn');
+            try { await navigator.clipboard.writeText(code); btn.textContent = 'Copied'; setTimeout(() => { btn.textContent = 'Copy'; }, 2000); } catch {}
+        });
+
+        document.getElementById('statusCheckForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = document.getElementById('statusCheckBtn');
+            const out = document.getElementById('statusResult');
+            const ifc = document.getElementById('statusIfcInput').value.trim();
+            const id = document.getElementById('statusIdInput').value.trim().toUpperCase();
+            btn.disabled = true;
+            out.innerHTML = '<span style="color:#cbd5e1;">Checking...</span>';
+            try {
+                const res = await fetch(`/api/status?id=${encodeURIComponent(id)}&ifc_name=${encodeURIComponent(ifc)}`);
+                const data = await res.json();
+                if (!res.ok) { out.innerHTML = `<span style="color:#fca5a5;">${data.error || 'Not found or expired.'}</span>`; return; }
+                const st = (data.status || 'pending').toUpperCase().replace('_', ' ');
+                out.innerHTML = `<span style="display:inline-block;padding:0.25rem 0.8rem;border-radius:999px;font-weight:800;background:#FCA311;color:#0f1a33;">${st}</span>`;
+            } catch {
+                out.innerHTML = '<span style="color:#fca5a5;">Network error.</span>';
+            } finally {
+                btn.disabled = false;
+            }
+        });
+    </script>
 </body>
 </html>
