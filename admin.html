@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Staff Command | Atlas Virtual</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css?v=2.3">
+  <style>
+    .admin-wrap { margin-top: 120px; display: flex; flex-direction: column; gap: 1.5rem; }
+    .admin-card {
+      background: linear-gradient(160deg, rgba(20, 33, 61, 0.96), rgba(10, 15, 30, 0.98));
+      border: 1px solid rgba(252, 163, 17, 0.3);
+      border-radius: 18px;
+      padding: 1.5rem;
+      color: #FFFFFF;
+      box-shadow: 0 18px 40px rgba(10, 15, 30, 0.25);
+    }
+    .admin-card h2, .admin-card h3, .admin-card label, .admin-card td, .admin-card th, .admin-card p, .admin-card span {
+      color: #FFFFFF !important;
+    }
+    .admin-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+    @media (min-width: 768px) { .admin-grid.cols-2 { grid-template-columns: 1fr 1fr; } }
+    .admin-input, .admin-select {
+      width: 100%; padding: 0.8rem 0.95rem; border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.18); background: rgba(255,255,255,0.07);
+      font-family: var(--font-primary); font-size: 0.95rem; outline: none;
+    }
+    .admin-select option { background: #14213D; }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; justify-content: space-between; margin-bottom: 1rem; }
+    .app-row {
+      display: flex; flex-direction: column; gap: 0.75rem;
+      padding: 1rem; border-radius: 14px;
+      background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.12);
+      margin-bottom: 0.85rem;
+    }
+    .app-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+    .pill {
+      padding: 0.25rem 0.7rem; border-radius: 999px; font-size: 0.72rem; font-weight: 800; text-transform: uppercase;
+      background: rgba(252,163,17,0.2); border: 1px solid rgba(252,163,17,0.5);
+    }
+    .btn-sm {
+      padding: 0.5rem 0.85rem; border-radius: 10px; border: none; font-weight: 700; cursor: pointer; font-size: 0.82rem;
+    }
+    .btn-approve { background: #10B981; color: #06281E !important; }
+    .btn-reject { background: #EF4444; color: #FFFFFF !important; }
+    .btn-logout { background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.25); }
+    .notify-toggle { display: inline-flex; align-items: center; gap: 0.45rem; font-size: 0.82rem; cursor: pointer; }
+    .msg-box { margin-top: 0.75rem; font-size: 0.88rem; color: #FDE68A !important; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <header class="tube-header">
+    <div class="logo-container">
+      <a href="index.html"><img src="https://res.cloudinary.com/dsfwafyc2/image/upload/v1783704335/Picsart_26-07-09_09-13-49-532_cerqdw.png" alt="Atlas Virtual Logo" class="header-logo"></a>
+    </div>
+    <span class="pill" id="sessionBadge">Locked</span>
+  </header>
+
+  <main class="admin-wrap">
+    <!-- LOGIN CARD -->
+    <section id="loginCard" class="admin-card" style="max-width: 480px; width: 100%; margin: 0 auto;">
+      <h2 style="color: var(--color-gold) !important; margin-bottom: 0.35rem;">Staff Sign In</h2>
+      <p style="opacity: 0.8; font-size: 0.9rem; margin-bottom: 1rem;">Use your <code>owner</code> bootstrap credentials or assigned staff account.</p>
+      <form id="loginForm" class="admin-grid">
+        <div>
+          <label for="loginUser">Username</label>
+          <input id="loginUser" class="admin-input" type="text" required placeholder="owner">
+        </div>
+        <div>
+          <label for="loginPass">Password</label>
+          <input id="loginPass" class="admin-input" type="password" required placeholder="••••••••">
+        </div>
+        <button type="submit" class="btn-primary glass-btn" style="max-width: none;">Sign In <i class="fa-solid fa-right-to-bracket"></i></button>
+      </form>
+      <div id="loginMsg" class="msg-box"></div>
+    </section>
+
+    <!-- DASHBOARD -->
+    <section id="dashboard" class="hidden" style="display: flex; flex-direction: column; gap: 1.5rem;">
+      <div class="admin-card">
+        <div class="toolbar">
+          <div>
+            <h2 style="color: var(--color-gold) !important; margin: 0;">Applications Queue</h2>
+            <p id="actorLine" style="font-size: 0.85rem; opacity: 0.8; margin: 0.2rem 0 0;"></p>
+          </div>
+          <div class="app-actions">
+            <select id="statusFilter" class="admin-select" style="width: auto;">
+              <option value="">All Statuses</option>
+              <option value="pending" selected>Pending</option>
+              <option value="accepted">Accepted</option>
+              <option value="rejected">Rejected</option>
+            </select>
+            <label class="notify-toggle">
+              <input type="checkbox" id="notifyDiscord" checked> Discord Webhook
+            </label>
+            <button id="refreshBtn" class="btn-sm btn-logout"><i class="fa-solid fa-rotate"></i> Refresh</button>
+            <button id="logoutBtn" class="btn-sm btn-logout"><i class="fa-solid fa-right-from-bracket"></i> Sign Out</button>
+          </div>
+        </div>
+        <div id="appsList"></div>
+      </div>
+
+      <!-- OWNER/ADMIN STAFF MANAGER -->
+      <div id="staffManager" class="admin-card hidden">
+        <h3 style="color: var(--color-gold) !important; margin-bottom: 0.75rem;">Staff &amp; Role Management</h3>
+        <form id="createStaffForm" class="admin-grid cols-2" style="margin-bottom: 1rem;">
+          <input id="newStaffUser" class="admin-input" type="text" required placeholder="New staff username">
+          <input id="newStaffPass" class="admin-input" type="password" required minlength="8" placeholder="Password (min 8 chars)">
+          <select id="newStaffRole" class="admin-select">
+            <option value="reviewer">Reviewer (approve/reject only)</option>
+            <option value="admin">Admin (view staff + manage apps)</option>
+          </select>
+          <button type="submit" class="btn-primary glass-btn" style="max-width: none;">Add Staff Account</button>
+        </form>
+        <div id="staffMsg" class="msg-box"></div>
+        <div id="staffList"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    let currentActor = null;
+
+    async function checkSession() {
+      const res = await fetch('/api/admin/auth');
+      if (!res.ok) return;
+      const data = await res.json();
+      if (data.authenticated) {
+        currentActor = data;
+        enterDashboard();
+      }
+    }
+
+    function enterDashboard() {
+      document.getElementById('loginCard').classList.add('hidden');
+      document.getElementById('dashboard').classList.remove('hidden');
+      document.getElementById('sessionBadge').textContent = `${currentActor.username} (${currentActor.role})`;
+      document.getElementById('actorLine').textContent = `Signed in as ${currentActor.username} — Role: ${currentActor.role}`;
+      if (currentActor.role === 'owner' || currentActor.role === 'admin') {
+        document.getElementById('staffManager').classList.remove('hidden');
+        loadStaff();
+      }
+      loadApplications();
+    }
+
+    async function loadApplications() {
+      const status = document.getElementById('statusFilter').value;
+      const res = await fetch(`/api/admin/applications?status=${encodeURIComponent(status)}`);
+      const list = document.getElementById('appsList');
+      if (!res.ok) {
+        list.innerHTML = '<p>Could not load applications.</p>';
+        return;
+      }
+      const { applications } = await res.json();
+      if (!applications.length) {
+        list.innerHTML = '<p>No applications in this filter.</p>';
+        return;
+      }
+      list.innerHTML = applications.map(a => `
+        <div class="app-row">
+          <div style="display:flex;flex-wrap:wrap;gap:0.6rem;justify-content:space-between;align-items:center;">
+            <strong>${escapeHtml(a.pilot_name)}</strong>
+            <span class="pill">${escapeHtml(a.status)}</span>
+          </div>
+          <div style="font-size:0.88rem;opacity:0.9;">
+            IFC: <strong>${escapeHtml(a.ifc_name)}</strong> (${a.ifc_verified ? 'Verified' : 'Unverified'}) ·
+            Grade: <strong>${a.claimed_grade}</strong> ·
+            Discord: <strong>${escapeHtml(a.discord_id)}</strong> ·
+            Email: <strong>${escapeHtml(a.email)}</strong>
+          </div>
+          <div class="app-actions">
+            <button class="btn-sm btn-approve" onclick="decide(${a.id}, 'accepted')">Approve</button>
+            <input id="reason-${a.id}" class="admin-input" style="max-width:260px;padding:0.45rem 0.7rem;" placeholder="Reject reason (optional)">
+            <button class="btn-sm btn-reject" onclick="decide(${a.id}, 'rejected')">Reject</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    async function decide(id, status) {
+      const reasonEl = document.getElementById(`reason-${id}`);
+      const notify = document.getElementById('notifyDiscord').checked;
+      const res = await fetch('/api/admin/applications', {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          id,
+          status,
+          reject_reason: reasonEl ? reasonEl.value : '',
+          notify_discord: notify
+        })
+      });
+      if (res.ok) loadApplications();
+    }
+
+    async function loadStaff() {
+      const res = await fetch('/api/admin/staff');
+      if (!res.ok) return;
+      const { staff } = await res.json();
+      const box = document.getElementById('staffList');
+      box.innerHTML = staff.map(s => `
+        <div class="app-row" style="flex-direction:row;justify-content:space-between;align-items:center;">
+          <div>
+            <strong>${escapeHtml(s.username)}</strong> · <span class="pill">${escapeHtml(s.role)}</span> ·
+            <span>${s.active ? 'Active' : 'Disabled'}</span>
+          </div>
+          ${s.role !== 'owner' && currentActor.role === 'owner' ? `
+            <button class="btn-sm btn-logout" onclick="toggleStaff(${s.id}, ${!s.active})">
+              ${s.active ? 'Disable' : 'Enable'}
+            </button>
+          ` : ''}
+        </div>
+      `).join('');
+    }
+
+    async function toggleStaff(id, active) {
+      await fetch('/api/admin/staff', {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id, active })
+      });
+      loadStaff();
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const msg = document.getElementById('loginMsg');
+      msg.textContent = 'Signing in...';
+      const res = await fetch('/api/admin/auth', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          username: document.getElementById('loginUser').value,
+          password: document.getElementById('loginPass').value
+        })
+      });
+      const data = await res.json();
+      if (!res.ok) return (msg.textContent = data.error || 'Login failed.');
+      currentActor = data;
+      enterDashboard();
+    });
+
+    document.getElementById('createStaffForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const msg = document.getElementById('staffMsg');
+      const res = await fetch('/api/admin/staff', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          username: document.getElementById('newStaffUser').value,
+          password: document.getElementById('newStaffPass').value,
+          role: document.getElementById('newStaffRole').value
+        })
+      });
+      const data = await res.json();
+      msg.textContent = res.ok ? `Added ${data.staff.username} (${data.staff.role}).` : (data.error || 'Error.');
+      if (res.ok) { e.target.reset(); loadStaff(); }
+    });
+
+    document.getElementById('statusFilter').addEventListener('change', loadApplications);
+    document.getElementById('refreshBtn').addEventListener('click', loadApplications);
+    document.getElementById('logoutBtn').addEventListener('click', async () => {
+      await fetch('/api/admin/auth', { method: 'DELETE' });
+      location.reload();
+    });
+
+    checkSession();
+  </script>
+</body>
+</html>
