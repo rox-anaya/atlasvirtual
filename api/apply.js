@@ -95,6 +95,13 @@ export default async function handler(req, res) {
     });
   } catch (err) {
     console.error('apply error:', err);
-    return res.status(500).json({ error: 'Could not save application.' });
+    if (err.code === '23505') {
+      return res.status(409).json({
+        error: 'An application with this email, IFC username, or Request ID already exists.',
+      });
+    }
+    return res.status(500).json({
+      error: err.message || 'Could not save application.',
+    });
   }
 }
