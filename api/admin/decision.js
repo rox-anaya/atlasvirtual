@@ -1,63 +1,15 @@
-import pg from 'pg';
+What is fixed in this bundle
+admin.html: Replaces the browser confirm() popup with a clean navy/gold Move to Deleted History modal that shows a warning, requires a delete reason, sends status: 'deleted' (no Discord webhook), hides the trash button inside Deleted (History), and guards the rendered list against wrong-status rows.
+decision.js: Adds 'deleted' to the allowed status set so Invalid decision payload. is gone, saves delete_reason and deleted_at, and skips webhook notifications when deleting.
+applications.js: Strictly filters WHERE status = $1 so Deleted (History) only shows deleted applications and active tabs never leak deleted ones.
+Desktop deploy steps (3 quick moves)
+Neon SQL Editor — run this once so the new columns exist:
+ALTER TABLE applications
+ADD COLUMN IF NOT EXISTS created_at TIMESTAMPTZ DEFAULT NOW(),
+ADD COLUMN IF NOT EXISTS updated_at TIMESTAMPTZ DEFAULT NOW(),
+ADD COLUMN IF NOT EXISTS delete_reason TEXT,
+ADD COLUMN IF NOT EXISTS deleted_at TIMESTAMPTZ;
+GitHub (main) — replace admin.html, api/admin/decision.js (with decision.js), and api/admin/applications.js (with applications.js), then commit.
+Vercel — wait for the main deployment to finish, hard-refresh admin.html (Ctrl + Shift + R), and test deleting an Accepted or Rejected pilot with a reason.
 
-const pool = new pg.Pool({
-  connectionString: process.env.DATABASE_URL,
-  ssl: { rejectUnauthorized: false },
-});
-
-export default async function handler(req, res) {
-  if (req.method !== 'POST') {
-    return res.status(405).json({ error: 'Method not allowed' });
-  }
-
-  const { id, status, reject_reason = '', send_webhook = false } = req.body || {};
-  const allowed = ['accepted', 'on_hold', 'rejected'];
-  if (!id || !allowed.includes(status)) {
-    return res.status(400).json({ error: 'Invalid decision payload.' });
-  }
-
-  const isFinal = status === 'accepted' || status === 'rejected';
-
-  try {
-    const { rows } = await pool.query(
-      `UPDATE applications
-       SET status = $1,
-           reject_reason = $2,
-           lookup_active = $3,
-           lookup_expires_at = CASE WHEN $3 THEN NULL ELSE NOW() END
-       WHERE id = $4
-       RETURNING id, pilot_name, ifc_name, discord_id, lookup_code, status`,
-      [status, reject_reason.trim() || null, !isFinal, id]
-    );
-
-    if (!rows.length) {
-      return res.status(404).json({ error: 'Application not found.' });
-    }
-
-    if (send_webhook && process.env.DISCORD_WEBHOOK_URL) {
-      const app = rows[0];
-      try {
-        const resp = await fetch(process.env.DISCORD_WEBHOOK_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            embeds: [{
-              title: `Application ${status.toUpperCase().replace('_', ' ')}`,
-              description: `**Pilot:** ${app.pilot_name}\n**IFC:** ${app.ifc_name}\n**ID:** ${app.lookup_code || app.id}${reject_reason ? `\n**Reason:** ${reject_reason}` : ''}`,
-              color: status === 'accepted' ? 0x22c55e : status === 'on_hold' ? 0x3b82f6 : 0xef4444,
-            }],
-          }),
-        });
-        await pool.query(
-          `INSERT INTO webhook_logs (application_id, status_code, ok) VALUES ($1, $2, $3)`,
-          [app.id, resp.status, resp.ok]
-        ).catch(() => {});
-      } catch {}
-    }
-
-    return res.status(200).json({ ok: true, application: rows[0] });
-  } catch (err) {
-    console.error('decision error:', err);
-    return res.status(500).json({ error: 'Could not update application.' });
-  }
-}
+If your decision.js currently has custom Discord webhook formatting or auth-session checks you want to keep, paste it here and I'll merge those lines back in.
