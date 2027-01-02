@@ -19,10 +19,11 @@ export default async function handler(req, res) {
 
   try {
     const { rows } = await pool.query(
-      `SELECT pilot_name, lookup_code, status, lookup_active
+      `SELECT pilot_name, lookup_code, status, lookup_active, reject_reason
        FROM applications
        WHERE UPPER(lookup_code) = $1
          AND LOWER(ifc_name) = $2
+       ORDER BY id DESC
        LIMIT 1`,
       [code, ifcName]
     );
@@ -32,9 +33,18 @@ export default async function handler(req, res) {
     }
 
     const app = rows[0];
-    if (!app.lookup_active || (app.status !== 'pending' && app.status !== 'on_hold')) {
+
+    if (app.status === 'deleted') {
+      return res.status(404).json({
+        error: 'This user is no longer available.',
+        status: 'deleted',
+      });
+    }
+
+    if (app.status === 'rejected') {
       return res.status(410).json({
-        error: 'This Request ID has expired because staff has already taken a final action.',
+        error: 'This Request ID has expired because your application was rejected.',
+        status: 'rejected',
       });
     }
 
@@ -42,6 +52,7 @@ export default async function handler(req, res) {
       pilot_name: app.pilot_name,
       application_id: app.lookup_code,
       status: app.status,
+      reject_reason: app.reject_reason || null,
     });
   } catch (err) {
     console.error('status error:', err);
