@@ -74,7 +74,17 @@ document.addEventListener("DOMContentLoaded", function () {
         revealElements.forEach((el) => observer.observe(el));
     }
 
-    syncStaffRosterIfPresent();
+    const path = (window.location.pathname || "").toLowerCase();
+    const isExcludedPage =
+        path.endsWith("/index.html") ||
+        path === "/" ||
+        path.endsWith("/apply.html") ||
+        path.endsWith("/apply_2.html");
+
+    if (!isExcludedPage) {
+        syncStaffRosterIfPresent();
+        syncEventsAndNewsIfPresent();
+    }
 });
 
 async function syncStaffRosterIfPresent() {
@@ -118,6 +128,55 @@ async function syncStaffRosterIfPresent() {
                 </div>`;
             })
             .join("");
+    } catch {}
+}
+
+async function syncEventsAndNewsIfPresent() {
+    const eventsContainer = document.getElementById("events-container");
+    const newsContainer = document.getElementById("news-container");
+    if (!eventsContainer && !newsContainer) return;
+
+    try {
+        const res = await fetch("/api/cms?resource=events_news");
+        if (!res.ok) return;
+        const data = await res.json();
+
+        if (eventsContainer && Array.isArray(data.events) && data.events.length) {
+            eventsContainer.innerHTML = data.events
+                .map((ev) => `
+                <div class="event-card glass-panel">
+                    <div class="event-banner-wrapper">
+                        <img src="${ev.banner_url}" alt="${ev.title}">
+                    </div>
+                    <h3 class="event-title">${ev.title}</h3>
+                    <div class="event-details-grid">
+                        <div class="event-detail-box"><i class="fa-regular fa-calendar"></i> <span>${ev.event_date}</span></div>
+                        <div class="event-detail-box"><i class="fa-regular fa-clock"></i> <span>${ev.event_time || "00:00Z"}</span></div>
+                        <div class="event-detail-box"><i class="fa-solid fa-plane-departure"></i> <span>${ev.event_type || "Cargo Run"}</span></div>
+                        <div class="event-detail-box"><i class="fa-solid fa-server"></i> <span>${ev.server_name || "Expert Server"}</span></div>
+                    </div>
+                    <p class="event-desc">${ev.description}</p>
+                    ${
+                        ev.details_url
+                            ? `<a href="${ev.details_url}" target="_blank" rel="noopener noreferrer" class="btn-primary glass-btn" style="max-width: 220px; margin-top: 0.5rem;">See event details <i class="fa-solid fa-arrow-right"></i></a>`
+                            : ""
+                    }
+                </div>`)
+                .join("");
+        }
+
+        if (newsContainer && Array.isArray(data.news) && data.news.length) {
+            newsContainer.innerHTML = data.news
+                .map((n) => `
+                <div class="news-card glass-panel">
+                    <div class="news-banner-wrapper">
+                        <img src="${n.banner_url}" alt="${n.title}">
+                    </div>
+                    <h3 class="news-title">${n.title}</h3>
+                    <p class="news-desc">${n.description}</p>
+                </div>`)
+                .join("");
+        }
     } catch {}
 }
 
