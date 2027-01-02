@@ -41,9 +41,7 @@
         <!-- CONNECTED APPS SECTION -->
         <h2 class="section-title reveal-on-scroll" style="text-align: left; padding-left: 0.5rem; margin-bottom: 1.5rem;">Connected Apps</h2>
         
-        <div class="apps-grid reveal-on-scroll" style="margin-bottom: 3.5rem;">
-            
-            <!-- APP 1: DISPATCH DESK -->
+        <div id="connectedAppsGrid" class="apps-grid reveal-on-scroll" style="margin-bottom: 3.5rem;">
             <div class="app-card glass-panel">
                 <div class="app-card-header">
                     <img src="https://res.cloudinary.com/dsfwafyc2/image/upload/v1785396917/Picsart_26-07-30_13-04-24-642_mmwm6x.png" alt="Dispatch Desk Logo" class="app-logo">
@@ -59,15 +57,12 @@
                     Open App <i class="fa-solid fa-arrow-up-right-from-square"></i>
                 </a>
             </div>
-
         </div>
 
         <!-- CHANGE LOG SECTION -->
         <h2 class="section-title reveal-on-scroll" style="text-align: left; padding-left: 0.5rem; margin-bottom: 1.5rem;">Recent Updates</h2>
         
-        <div class="changelog-container reveal-on-scroll" style="margin-bottom: 3rem;">
-            
-            <!-- UPDATE BLOCK 1 -->
+        <div id="changelogContainer" class="changelog-container reveal-on-scroll" style="margin-bottom: 3rem;">
             <div class="changelog-item glass-panel">
                 <div class="changelog-date">August 2026</div>
                 <h3 class="changelog-version">Website Launch & Design Overhaul</h3>
@@ -80,7 +75,6 @@
                 </ul>
             </div>
 
-            <!-- UPDATE BLOCK 2 -->
             <div class="changelog-item glass-panel">
                 <div class="changelog-date">July 2026</div>
                 <h3 class="changelog-version">Dispatch Desk Release</h3>
@@ -89,7 +83,6 @@
                     <li>Connected the Dispatch Desk to our main operational guidelines.</li>
                 </ul>
             </div>
-
         </div>
         
     </main>
@@ -117,4 +110,72 @@
             <div class="footer-community">
                 <h4>Community</h4>
                 <ul>
-                    <li><a href="https://community.infiniteflight.com/" target="_blank"
+                    <li><a href="https://community.infiniteflight.com/" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-discourse"></i> IFC Forum</a></li>
+                    <li><a href="https://community.infiniteflight.com/t/atlas-virtual-home-of-the-giants-official-thread" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-comments"></i> IFC Thread</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p class="copyright-text">© 2026 Atlas Virtual — Built for the Infinite Flight Community</p>
+            <p class="disclaimer copyright-text">Atlas Virtual is in no way related to the real-world Atlas Air. All trademarks and logos remain the property of their respective owners.</p>
+            <hr class="pride-divider">
+            <p class="kannadiga-pride">Proudly Indian & Kannadiga <i class="fa-solid fa-flag text-gold"></i></p>
+        </div>
+    </footer>
+
+    <script>
+        async function loadChangelogAndApps() {
+            const appsGrid = document.getElementById('connectedAppsGrid');
+            const logContainer = document.getElementById('changelogContainer');
+            try {
+                const res = await fetch('/api/cms?resource=changelog');
+                if (!res.ok) return;
+                const data = await res.json();
+
+                const apps = Array.isArray(data.apps) ? data.apps : [];
+                if (appsGrid && apps.length) {
+                    appsGrid.innerHTML = apps.map(app => `
+                        <div class="app-card glass-panel">
+                            <div class="app-card-header">
+                                <img src="${app.logo_url}" alt="${app.name}" class="app-logo">
+                                <div class="app-title-group">
+                                    <h3 class="app-name">${app.name}</h3>
+                                    <span class="app-status">${app.status_label || 'Live'}</span>
+                                </div>
+                            </div>
+                            <p class="app-desc">${app.description || ''}</p>
+                            ${
+                                app.app_url
+                                    ? `<a href="${app.app_url}" target="_blank" rel="noopener noreferrer" class="btn-primary glass-btn app-link-pill">Open App <i class="fa-solid fa-arrow-up-right-from-square"></i></a>`
+                                    : ''
+                            }
+                        </div>
+                    `).join('');
+                }
+
+                const entries = Array.isArray(data.entries) ? data.entries : [];
+                if (logContainer && entries.length) {
+                    logContainer.innerHTML = entries.map(entry => {
+                        const items = Array.isArray(entry.items)
+                            ? entry.items
+                            : String(entry.items_text || '').split('\n').map(s => s.trim()).filter(Boolean);
+                        return `
+                            <div class="changelog-item glass-panel">
+                                <div class="changelog-date">${entry.period_label || ''}</div>
+                                <h3 class="changelog-version">${entry.title || ''}</h3>
+                                <ul class="changelog-list">
+                                    ${items.map(li => `<li>${li}</li>`).join('')}
+                                </ul>
+                            </div>
+                        `;
+                    }).join('');
+                }
+            } catch {}
+        }
+
+        window.addEventListener('DOMContentLoaded', loadChangelogAndApps);
+    </script>
+    <script src="app.js"></script>
+</body>
+</html>
