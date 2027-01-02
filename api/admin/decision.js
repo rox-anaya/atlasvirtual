@@ -60,7 +60,7 @@ export default async function handler(req, res) {
 
     const reasonText =
       status === 'deleted'
-        ? String(delete_reason || reject_reason || 'Deleted by admin').trim()
+        ? String(delete_reason || reject_reason || '').trim()
         : String(reject_reason || '').trim();
 
     if (status === 'deleted' && !reasonText) {
@@ -72,8 +72,7 @@ export default async function handler(req, res) {
        SET status = $1,
            reject_reason = CASE WHEN $1 = 'deleted' THEN reject_reason ELSE $2 END,
            delete_reason = CASE WHEN $1 = 'deleted' THEN $2 ELSE delete_reason END,
-           deleted_at = CASE WHEN $1 = 'deleted' THEN NOW() ELSE deleted_at END,
-           updated_at = NOW()
+           deleted_at = CASE WHEN $1 = 'deleted' THEN NOW() ELSE deleted_at END
        WHERE id = $3
        RETURNING id, pilot_name, email, ifc_name, discord_id, claimed_grade, lookup_code, status, reject_reason, delete_reason, deleted_at`,
       [status, reasonText || null, appId]
@@ -92,6 +91,6 @@ export default async function handler(req, res) {
     return res.status(200).json({ ok: true, application: updatedApp });
   } catch (err) {
     console.error('decision error:', err);
-    return res.status(500).json({ error: 'Failed to update application status.' });
+    return res.status(500).json({ error: err.message || 'Failed to update application status.' });
   }
 }
