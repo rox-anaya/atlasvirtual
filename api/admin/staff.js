@@ -1,6 +1,8 @@
 import crypto from 'crypto';
 import { pool, requireStaff } from './_auth.js';
 
+const ALLOWED_ROLES = ['admin', 'reviewer', 'coo', 'cao'];
+
 function makePasswordHash(password) {
   const salt = crypto.randomBytes(16).toString('hex');
   const derived = crypto.scryptSync(password, salt, 64).toString('hex');
@@ -8,7 +10,7 @@ function makePasswordHash(password) {
 }
 
 export default async function handler(req, res) {
-  const staff = requireStaff(req, res, ['owner', 'admin']);
+  const staff = requireStaff(req, res, ['owner', 'admin', 'coo', 'cao']);
   if (!staff) return;
 
   if (req.method === 'GET') {
@@ -26,8 +28,8 @@ export default async function handler(req, res) {
   }
 
   if (req.method === 'POST') {
-    if (staff.role !== 'owner') {
-      return res.status(403).json({ error: 'Only the owner can create staff accounts.' });
+    if (staff.role !== 'owner' && staff.role !== 'admin') {
+      return res.status(403).json({ error: 'Only Lead Admin or Owner can create staff accounts.' });
     }
 
     const { username, password, role } = req.body || {};
@@ -38,8 +40,8 @@ export default async function handler(req, res) {
     if (!cleanUser || cleanPass.length < 8) {
       return res.status(400).json({ error: 'Username and password (8+ chars) are required.' });
     }
-    if (!['admin', 'reviewer'].includes(cleanRole)) {
-      return res.status(400).json({ error: 'Role must be admin or reviewer.' });
+    if (!ALLOWED_ROLES.includes(cleanRole)) {
+      return res.status(400).json({ error: 'Invalid role selected.' });
     }
 
     try {
@@ -59,50 +61,28 @@ export default async function handler(req, res) {
     }
   }
 
-  if (req.method === 'PATCH') {
-    if (staff.role !== 'owner') {
-      return res.status(403).json({ error: 'Only the owner can modify staff accounts.' });
+  if (req.method === 'DELETE') {
+    if (staff.role !== 'owner' && staff.role !== 'admin') {
+      return res.status(403).json({ error: 'Only Lead Admin or Owner can remove staff accounts.' });
     }
 
-    const { id, active, role } = req.body || {};
-    const staffId = Number(id);
-    if (!Number.isInteger(staffId)) {
+    const staffId = Number(req.query?.id || req.body?.id);
+    if (!Number.isInteger(staffId) || staffId <= 0) {
       return res.status(400).json({ error: 'Valid staff id is required.' });
     }
 
-    const updates = [];
-    const values = [];
-    let idx = 1;
-
-    if (typeof active === 'boolean') {
-      updates.push(`active = $${idx++}`);
-      values.push(active);
-    }
-    if (['admin', 'reviewer'].includes(String(role || '').toLowerCase())) {
-      updates.push(`role = $${idx++}`);
-      values.push(String(role).toLowerCase());
-    }
-
-    if (updates.length === 0) {
-      return res.status(400).json({ error: 'No valid changes provided.' });
-    }
-
-    values.push(staffId);
     try {
-      const { rows } = await pool.query(
-        `UPDATE staff_users
-         SET ${updates.join(', ')}
-         WHERE id = $${idx} AND role <> 'owner'
-         RETURNING id, username, role, active, created_at`,
-        values
+      const { rowCount } = await pool.query(
+        `DELETE FROM staff_users WHERE id = $1 AND role <> 'owner'`,
+        [staffId]
       );
-      if (rows.length === 0) {
-        return res.status(404).json({ error: 'Staff user not found or cannot modify owner.' });
+      if (rowCount === 0) {
+        return res.status(404).json({ error: 'Staff user not found or cannot remove owner.' });
       }
-      return res.status(200).json({ staff: rows[0] });
+      return res.status(200).json({ ok: true });
     } catch (err) {
-      console.error('update staff error:', err);
-      return res.status(500).json({ error: 'Database error updating staff.' });
+      console.error('delete staff error:', err);
+      return res.status(500).json({ error: 'Database error removing staff.' });
     }
   }
 
