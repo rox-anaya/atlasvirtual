@@ -273,9 +273,7 @@
         }
 
         async function deleteApplication(id, label) {
-            if (!confirm(`⚠️ Warning: Move application for "${label}" to Deleted history?
-
-This will remove it from active views.`)) return;
+            if (!confirm(`⚠️ Warning: Move application for "${label}" to Deleted history?\n\nThis will remove it from active views.`)) return;
             const notice = document.getElementById('actionNotice');
             notice.style.color = '#e2e8f0';
             notice.textContent = 'Moving to Deleted history...';
