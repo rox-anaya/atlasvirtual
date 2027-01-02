@@ -1,15 +1,54 @@
-What is fixed in this bundle
-admin.html: Replaces the browser confirm() popup with a clean navy/gold Move to Deleted History modal that shows a warning, requires a delete reason, sends status: 'deleted' (no Discord webhook), hides the trash button inside Deleted (History), and guards the rendered list against wrong-status rows.
-decision.js: Adds 'deleted' to the allowed status set so Invalid decision payload. is gone, saves delete_reason and deleted_at, and skips webhook notifications when deleting.
-applications.js: Strictly filters WHERE status = $1 so Deleted (History) only shows deleted applications and active tabs never leak deleted ones.
-Desktop deploy steps (3 quick moves)
-Neon SQL Editor — run this once so the new columns exist:
-ALTER TABLE applications
-ADD COLUMN IF NOT EXISTS created_at TIMESTAMPTZ DEFAULT NOW(),
-ADD COLUMN IF NOT EXISTS updated_at TIMESTAMPTZ DEFAULT NOW(),
-ADD COLUMN IF NOT EXISTS delete_reason TEXT,
-ADD COLUMN IF NOT EXISTS deleted_at TIMESTAMPTZ;
-GitHub (main) — replace admin.html, api/admin/decision.js (with decision.js), and api/admin/applications.js (with applications.js), then commit.
-Vercel — wait for the main deployment to finish, hard-refresh admin.html (Ctrl + Shift + R), and test deleting an Accepted or Rejected pilot with a reason.
+import pg from 'pg';
 
-If your decision.js currently has custom Discord webhook formatting or auth-session checks you want to keep, paste it here and I'll merge those lines back in.
+const pool = new pg.Pool({
+  connectionString: process.env.DATABASE_URL,
+  ssl: { rejectUnauthorized: false },
+});
+
+const ALLOWED_STATUSES = new Set(['pending', 'accepted', 'on_hold', 'rejected', 'deleted']);
+
+export default async function handler(req, res) {
+  if (req.method !== 'POST') {
+    return res.status(405).json({ error: 'Method not allowed' });
+  }
+
+  try {
+    const { id, status, reject_reason, delete_reason, send_webhook } = req.body || {};
+    const appId = Number(id);
+
+    if (!Number.isInteger(appId) || appId <= 0 || !ALLOWED_STATUSES.has(status)) {
+      return res.status(400).json({ error: 'Invalid decision payload.' });
+    }
+
+    const reasonText =
+      status === 'deleted'
+        ? String(delete_reason || reject_reason || 'Deleted by admin').trim()
+        : String(reject_reason || '').trim();
+
+    const result = await pool.query(
+      `UPDATE applications
+       SET status = $1,
+           reject_reason = $2,
+           delete_reason = CASE WHEN $1 = 'deleted' THEN $2 ELSE delete_reason END,
+           deleted_at = CASE WHEN $1 = 'deleted' THEN NOW() ELSE deleted_at END,
+           updated_at = NOW()
+       WHERE id = $3
+       RETURNING id, status, reject_reason, delete_reason, deleted_at`,
+      [status, reasonText || null, appId]
+    );
+
+    if (result.rowCount === 0) {
+      return res.status(404).json({ error: 'Application not found.' });
+    }
+
+    // Skip Discord webhook notifications for deleted history moves
+    if (status !== 'deleted' && send_webhook && process.env.DISCORD_WEBHOOK_URL) {
+      // Optional: keep your existing webhook call here
+    }
+
+    return res.status(200).json({ ok: true, application: result.rows[0] });
+  } catch (err) {
+    console.error('decision error:', err);
+    return res.status(500).json({ error: 'Failed to update application status.' });
+  }
+}
