@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Atlas Virtual | Carry The World</title>
     
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
@@ -13,7 +13,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
     <!-- Link to our perfected global stylesheet -->
-    <link rel="stylesheet" href="style.css?v=6.0">
+    <link rel="stylesheet" href="style.css?v=6.2">
 
     <style>
         /* --- SLIDER STYLING & POSITIONING FIX --- */
@@ -196,18 +196,14 @@
 
         <div class="spacer-md"></div>
 
-        <!-- ========================================== -->
-        <!-- WAYPOINT RECRUITING BADGE                  -->
-        <!-- ========================================== -->
+        <!-- WAYPOINT RECRUITING BADGE -->
         <section class="waypoint-badge-wrapper reveal-on-scroll">
             <a href="https://waypoint-live.app/va/atlas-virtual" target="_blank" rel="noopener noreferrer">
                 <img src="https://waypoint-live.app/api/va/atlas-virtual/badge.png" alt="Join us on Waypoint" />
             </a>
         </section>
 
-        <!-- ========================================== -->
-        <!-- LIVE OPERATIONS ACCORDION SECTION STARTS   -->
-        <!-- ========================================== -->
+        <!-- LIVE OPERATIONS ACCORDION SECTION STARTS -->
         <style>
           .live-ops-section * {
             box-sizing: border-box;
@@ -367,13 +363,9 @@
             content.classList.toggle('active');
           }
         </script>
-        <!-- ========================================== -->
-        <!-- LIVE OPERATIONS ACCORDION SECTION ENDS     -->
-        <!-- ========================================== -->
+        <!-- LIVE OPERATIONS ACCORDION SECTION ENDS -->
 
-        <!-- ========================================== -->
-        <!-- LIVE SPLIT-FLAP BOARD                      -->
-        <!-- ========================================== -->
+        <!-- LIVE SPLIT-FLAP BOARD -->
         <section class="live-board-wrapper reveal-on-scroll">
             <iframe src="https://waypoint-live.app/embed/va/atlas-virtual?view=board" width="100%" height="350" style="border:0;border-radius:14px;display:block;" loading="lazy" title="Live flight board"></iframe>
         </section>
@@ -426,7 +418,7 @@
         <section class="cta-section glass-panel reveal-on-scroll">
             <h3>Ready to Join Atlas Virtual?</h3>
             <p>Check requirements and apply to become part of our elite pilot family.</p>
-            <a class="btn-primary glass-btn" onclick="window.location.href='apply.html'">Apply<i class="fa-solid fa-paper-plane"></i></a>
+            <a href="apply.html" class="btn-primary glass-btn">Apply <i class="fa-solid fa-paper-plane"></i></a>
         </section>
     </main>
 
@@ -454,8 +446,8 @@
             <div class="footer-community">
                 <h4>Community</h4>
                 <ul>
-                    <li><a href="https://community.infiniteflight.com/" target="_blank"><i class="fa-brands fa-discourse"></i> IFC Forum</a></li>
-                    <li><a href="https://community.infiniteflight.com/t/atlas-virtual-home-of-the-giants-official-thread"><i class="fa-solid fa-comments"></i> IFC Thread</a></li>
+                    <li><a href="https://community.infiniteflight.com/" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-discourse"></i> IFC Forum</a></li>
+                    <li><a href="https://community.infiniteflight.com/t/atlas-virtual-home-of-the-giants-official-thread" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-comments"></i> IFC Thread</a></li>
                 </ul>
             </div>
         </div>
@@ -495,3 +487,6 @@
     </script>
 </body>
 </html>
+```[cite: 5]
+
+That finishes the public HTML pages. Want to move to `admin.html` or `api/admin/cms.js` next?
