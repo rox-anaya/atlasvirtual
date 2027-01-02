@@ -9,18 +9,21 @@
         :root { --navy:#0f1a33; --gold:#FCA311; --border:rgba(252,163,17,0.28); --text:#f8fafc; --muted:#94a3b8; }
         * { box-sizing:border-box; }
         body { margin:0; font-family:system-ui,-apple-system,sans-serif; background:linear-gradient(180deg,#e8eef7 0%,#dbe6f4 100%); color:var(--text); min-height:100vh; padding:1rem; }
-        .topbar { max-width:720px; margin:0 auto 1rem auto; background:#64748b; border-radius:999px; padding:0.55rem 1rem; display:flex; align-items:center; justify-content:space-between; }
+        .topbar { max-width:780px; margin:0 auto 1rem auto; background:#64748b; border-radius:999px; padding:0.55rem 1rem; display:flex; align-items:center; justify-content:space-between; }
         .topbar-left { display:flex; align-items:center; gap:0.6rem; }
         .menu-btn { background:rgba(15,26,51,0.85); color:var(--gold); border:1px solid var(--border); width:38px; height:38px; border-radius:50%; cursor:pointer; }
         .logo { height:28px; width:auto; }
         .role-pill { font-size:0.72rem; font-weight:800; text-transform:uppercase; padding:0.35rem 0.75rem; border-radius:999px; background:rgba(15,26,51,0.9); color:var(--gold); border:1px solid var(--gold); }
-        .card { max-width:720px; margin:0 auto 1.1rem auto; background:var(--navy); border:1px solid var(--border); border-radius:20px; padding:1.35rem; }
+        .card { max-width:780px; margin:0 auto 1.1rem auto; background:var(--navy); border:1px solid var(--border); border-radius:20px; padding:1.35rem; }
         h2 { margin:0 0 0.3rem 0; color:var(--gold); font-size:1.4rem; }
+        h3 { margin:0.9rem 0 0.45rem 0; color:var(--gold); font-size:1.05rem; }
         .sub { margin:0 0 0.9rem 0; color:var(--muted); font-size:0.86rem; }
         input, select, textarea { width:100%; padding:0.68rem 0.85rem; border-radius:10px; border:1px solid rgba(255,255,255,0.16); background:rgba(255,255,255,0.06); color:var(--text); font-size:0.9rem; margin-bottom:0.6rem; }
+        .grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:0.6rem; }
+        @media (max-width:600px) { .grid-2 { grid-template-columns:1fr; } }
         button { cursor:pointer; border:none; border-radius:10px; font-weight:700; display:inline-flex; align-items:center; justify-content:center; gap:0.35rem; }
         .btn-gold { background:var(--gold); color:var(--navy); width:100%; padding:0.7rem 1rem; }
-        .btn-ghost { background:rgba(255,255,255,0.08); color:#fff; border:1px solid rgba(255,255,255,0.15); padding:0.32rem 0.6rem; font-size:0.76rem; }
+        .btn-ghost { background:rgba(255,255,255,0.08); color:#fff; border:1px solid rgba(255,255,255,0.15); padding:0.36rem 0.65rem; font-size:0.78rem; }
         .btn-green { background:#22c55e; color:#052e16; padding:0.58rem 0.9rem; }
         .btn-blue { background:#3b82f6; color:#fff; padding:0.58rem 0.9rem; }
         .btn-red { background:#ef4444; color:#fff; padding:0.58rem 0.9rem; }
@@ -29,7 +32,7 @@
         .btn-icon-del:hover { background:#ef4444; color:#fff; }
         .btn-copy-inline { background:rgba(255,255,255,0.08); color:#e2e8f0; border:1px solid rgba(255,255,255,0.16); padding:0.12rem 0.42rem; font-size:0.7rem; border-radius:6px; margin-left:0.35rem; }
         .stack { display:flex; flex-direction:column; gap:0.85rem; }
-        .app-item { background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.12); border-radius:14px; padding:1rem; }
+        .app-item, .cms-item { background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.12); border-radius:14px; padding:1rem; }
         .app-head { display:flex; justify-content:space-between; align-items:flex-start; gap:0.6rem; margin-bottom:0.5rem; }
         .app-head-left { display:flex; flex-direction:column; gap:0.15rem; }
         .app-date { font-size:0.72rem; color:var(--muted); font-weight:500; }
@@ -38,7 +41,7 @@
         .badge-deleted { background:rgba(239,68,68,0.18); color:#fca5a5; border-color:rgba(239,68,68,0.5); }
         .actions { display:flex; flex-wrap:wrap; justify-content:center; gap:0.5rem; margin-top:0.55rem; }
         .backdrop { position:fixed; inset:0; background:rgba(0,0,0,0.45); display:none; z-index:90; }
-        .drawer { position:fixed; top:0; left:-290px; bottom:0; width:270px; background:var(--navy); border-right:1px solid var(--border); padding:1.2rem; transition:left 0.22s ease; z-index:100; overflow-y:auto; }
+        .drawer { position:fixed; top:0; left:-300px; bottom:0; width:280px; background:var(--navy); border-right:1px solid var(--border); padding:1.2rem; transition:left 0.22s ease; z-index:100; overflow-y:auto; }
         .drawer.open { left:0; } .backdrop.open { display:block; }
         .nav-label { font-size:0.7rem; text-transform:uppercase; letter-spacing:0.9px; color:var(--gold); margin:0.9rem 0 0.4rem 0.35rem; font-weight:800; }
         .nav-item { display:flex; align-items:center; gap:0.55rem; width:100%; justify-content:flex-start; text-align:left; background:transparent; color:#e2e8f0; padding:0.58rem 0.72rem; border-radius:10px; margin-bottom:0.2rem; }
@@ -49,6 +52,7 @@
         .modal-warn { background:rgba(239,68,68,0.14); border:1px solid rgba(239,68,68,0.4); color:#fecaca; padding:0.65rem 0.8rem; border-radius:10px; font-size:0.82rem; margin-bottom:0.85rem; line-height:1.4; display:flex; gap:0.5rem; align-items:flex-start; }
         .modal-actions { display:flex; gap:0.55rem; justify-content:flex-end; margin-top:0.4rem; }
         .staff-row { display:flex; justify-content:space-between; align-items:center; gap:0.5rem; background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.1); border-radius:12px; padding:0.75rem 0.9rem; margin-bottom:0.5rem; }
+        .cms-thumb { width:100%; max-height:150px; object-fit:cover; border-radius:10px; margin-bottom:0.55rem; border:1px solid rgba(255,255,255,0.12); }
     </style>
 </head>
 <body>
@@ -66,16 +70,35 @@
             <strong style="color:var(--gold);">Atlas Admin</strong>
             <button class="btn-ghost" id="closeDrawerBtn"><i class="fa-solid fa-xmark"></i></button>
         </div>
-        <div class="nav-label">Applications</div>
-        <button class="nav-item active" data-view="pending"><i class="fa-solid fa-inbox"></i> Received (Pending)</button>
-        <button class="nav-item" data-view="accepted"><i class="fa-solid fa-circle-check"></i> Accepted</button>
-        <button class="nav-item" data-view="on_hold"><i class="fa-solid fa-pause"></i> Hold</button>
-        <button class="nav-item" data-view="rejected"><i class="fa-solid fa-circle-xmark"></i> Rejected</button>
-        <button class="nav-item" data-view="deleted"><i class="fa-solid fa-trash-can"></i> Deleted (History)</button>
-        <div class="nav-label">Staff</div>
-        <button class="nav-item" data-view="staff"><i class="fa-solid fa-users-gear"></i> Staff & Roles</button>
-        <div class="nav-label" id="leadAdminLabel">Admin (Lead Admin)</div>
-        <button class="nav-item" data-view="exam" id="leadAdminBtn"><i class="fa-solid fa-stopwatch"></i> Exam Timer & Rules</button>
+
+        <div id="appsNavGroup">
+            <div class="nav-label">Applications (HR & Upper Staff)</div>
+            <button class="nav-item active" data-view="pending"><i class="fa-solid fa-inbox"></i> Received (Pending)</button>
+            <button class="nav-item" data-view="accepted"><i class="fa-solid fa-circle-check"></i> Accepted</button>
+            <button class="nav-item" data-view="on_hold"><i class="fa-solid fa-pause"></i> Hold</button>
+            <button class="nav-item" data-view="rejected"><i class="fa-solid fa-circle-xmark"></i> Rejected</button>
+            <button class="nav-item" data-view="deleted"><i class="fa-solid fa-trash-can"></i> Deleted (History)</button>
+        </div>
+
+        <div id="eventsNavGroup">
+            <div class="nav-label">Events & News</div>
+            <button class="nav-item" data-view="events"><i class="fa-solid fa-calendar-plus"></i> Events Manager</button>
+            <button class="nav-item" data-view="news"><i class="fa-solid fa-newspaper"></i> News Manager</button>
+        </div>
+
+        <div id="operationsNavGroup">
+            <div class="nav-label">Operations (COO / CAO / Lead)</div>
+            <button class="nav-item" data-view="staff_cards"><i class="fa-solid fa-id-badge"></i> Staff Cards & Order</button>
+            <button class="nav-item" data-view="roster"><i class="fa-solid fa-users"></i> Roster Manager</button>
+            <button class="nav-item" data-view="showcase"><i class="fa-solid fa-images"></i> Home Showcase</button>
+        </div>
+
+        <div id="leadNavGroup">
+            <div class="nav-label">Lead Admin Control</div>
+            <button class="nav-item" data-view="staff"><i class="fa-solid fa-users-gear"></i> Staff Accounts & Roles</button>
+            <button class="nav-item" data-view="exam"><i class="fa-solid fa-stopwatch"></i> Exam Timer & Rules</button>
+        </div>
+
         <button class="btn-ghost" id="signOutBtn" style="width:100%; margin-top:1rem; padding:0.55rem;"><i class="fa-solid fa-right-from-bracket"></i> Sign Out</button>
     </nav>
 
@@ -98,7 +121,7 @@
 
     <section class="card" id="loginCard">
         <h2>Staff Sign In</h2>
-        <p class="sub">Sign in with your owner or staff credentials.</p>
+        <p class="sub">Sign in with your Lead Admin, COO, CAO, HR, or Event Manager credentials.</p>
         <form id="loginForm">
             <input type="text" id="loginUser" required placeholder="Username (e.g. owner)">
             <input type="password" id="loginPass" required placeholder="Password">
@@ -107,6 +130,7 @@
         </form>
     </section>
 
+    <!-- APPLICATIONS -->
     <section class="card" id="appsSection" style="display:none;">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.65rem;">
             <div>
@@ -124,17 +148,153 @@
         <div class="stack" id="appsStack"></div>
     </section>
 
+    <!-- EVENTS MANAGER -->
+    <section class="card" id="eventsSection" style="display:none;">
+        <h2>Events Manager</h2>
+        <p class="sub">Post, schedule, edit, or delete events with banner images.</p>
+        <form id="eventForm">
+            <input type="hidden" id="eventEditId">
+            <input type="text" id="eventTitle" required placeholder="Event Title">
+            <div class="grid-2">
+                <input type="text" id="eventDate" required placeholder="Event Date (e.g. 14 Aug 2026)">
+                <input type="text" id="eventTime" value="04:30Z" placeholder="Time (e.g. 04:30Z)">
+            </div>
+            <div class="grid-2">
+                <input type="text" id="eventType" value="Cargo Run" placeholder="Type (e.g. Cargo Run)">
+                <input type="text" id="eventServer" value="Expert Server" placeholder="Server">
+            </div>
+            <input type="url" id="eventBanner" required placeholder="Banner Image URL (https://...)">
+            <div class="grid-2">
+                <input type="url" id="eventDetailsUrl" placeholder="Details / IFC Link (optional)">
+                <input type="datetime-local" id="eventSchedule" title="Schedule publish time (optional)">
+            </div>
+            <textarea id="eventDesc" rows="3" required placeholder="Event description..."></textarea>
+            <div class="actions" style="justify-content:flex-start;">
+                <button type="submit" class="btn-gold" id="eventSubmitBtn"><i class="fa-solid fa-plus"></i> Publish / Schedule Event</button>
+                <button type="button" class="btn-ghost" id="eventCancelEdit" style="display:none; padding:0.65rem 1rem;">Cancel Edit</button>
+            </div>
+            <p id="eventMsg" style="font-size:0.85rem; margin:0.5rem 0 0 0;"></p>
+        </form>
+        <h3>Published & Scheduled Events</h3>
+        <div class="stack" id="eventsList"></div>
+    </section>
+
+    <!-- NEWS MANAGER -->
+    <section class="card" id="newsSection" style="display:none;">
+        <h2>News Manager</h2>
+        <p class="sub">Add, schedule, edit, or delete VA news posts.</p>
+        <form id="newsForm">
+            <input type="hidden" id="newsEditId">
+            <input type="text" id="newsTitle" required placeholder="News Headline">
+            <div class="grid-2">
+                <input type="url" id="newsBanner" required placeholder="Banner Image URL (https://...)">
+                <input type="datetime-local" id="newsSchedule" title="Schedule publish time (optional)">
+            </div>
+            <textarea id="newsDesc" rows="3" required placeholder="News description..."></textarea>
+            <div class="actions" style="justify-content:flex-start;">
+                <button type="submit" class="btn-gold" id="newsSubmitBtn"><i class="fa-solid fa-plus"></i> Publish / Schedule News</button>
+                <button type="button" class="btn-ghost" id="newsCancelEdit" style="display:none; padding:0.65rem 1rem;">Cancel Edit</button>
+            </div>
+            <p id="newsMsg" style="font-size:0.85rem; margin:0.5rem 0 0 0;"></p>
+        </form>
+        <h3>News Posts</h3>
+        <div class="stack" id="newsList"></div>
+    </section>
+
+    <!-- STAFF CARDS & SHUFFLE -->
+    <section class="card" id="staffCardsSection" style="display:none;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+            <div>
+                <h2>Staff Cards & Order</h2>
+                <p class="sub" style="margin:0;">Add, edit, delete, or shuffle public staff cards.</p>
+            </div>
+            <button type="button" class="btn-amber" id="shuffleStaffBtn"><i class="fa-solid fa-shuffle"></i> Shuffle Cards</button>
+        </div>
+        <form id="staffCardForm" style="margin-top:0.85rem;">
+            <input type="hidden" id="staffCardEditId">
+            <div class="grid-2">
+                <input type="text" id="scName" required placeholder="Full Name">
+                <input type="text" id="scRole" required placeholder="Role (e.g. CEO, COO, Fleet Ops)">
+            </div>
+            <div class="grid-2">
+                <input type="text" id="scCallsign" required placeholder="Callsign (e.g. 001AV)">
+                <input type="text" id="scIfc" required placeholder="IFC Username (no @)">
+            </div>
+            <input type="number" id="scOrder" value="10" placeholder="Display Order">
+            <textarea id="scDesc" rows="2" required placeholder="Role description..."></textarea>
+            <div class="actions" style="justify-content:flex-start;">
+                <button type="submit" class="btn-gold" id="scSubmitBtn"><i class="fa-solid fa-user-plus"></i> Save Staff Card</button>
+                <button type="button" class="btn-ghost" id="scCancelEdit" style="display:none; padding:0.65rem 1rem;">Cancel Edit</button>
+            </div>
+            <p id="scMsg" style="font-size:0.85rem; margin:0.5rem 0 0 0;"></p>
+        </form>
+        <div class="stack" id="staffCardsList" style="margin-top:0.75rem;"></div>
+    </section>
+
+    <!-- ROSTER MANAGER -->
+    <section class="card" id="rosterSection" style="display:none;">
+        <h2>Roster Manager</h2>
+        <p class="sub">Add, edit, reposition (tier order & hours), or delete pilots.</p>
+        <form id="rosterForm">
+            <input type="hidden" id="rosterEditId">
+            <div class="grid-2">
+                <input type="text" id="rpCallsign" required placeholder="Callsign (e.g. 001AV)">
+                <input type="text" id="rpNickname" required placeholder="Pilot Name / Nickname">
+            </div>
+            <div class="grid-2">
+                <input type="text" id="rpRank" required placeholder="Rank (e.g. Senior Captain)">
+                <input type="number" step="0.1" id="rpHours" value="0" placeholder="Flight Hours">
+            </div>
+            <div class="grid-2">
+                <select id="rpStatus">
+                    <option value="Active">Active</option>
+                    <option value="Reserve">Reserve</option>
+                </select>
+                <input type="number" id="rpTier" value="200" placeholder="Tier Order (1-20 Staff, 21-99 VIP, 100+ General)">
+            </div>
+            <div class="grid-2">
+                <input type="text" id="rpIfc" required placeholder="IFC Username">
+                <input type="url" id="rpPfp" placeholder="Avatar URL (optional)">
+            </div>
+            <div class="actions" style="justify-content:flex-start;">
+                <button type="submit" class="btn-gold" id="rpSubmitBtn"><i class="fa-solid fa-plane-circle-check"></i> Save Pilot</button>
+                <button type="button" class="btn-ghost" id="rpCancelEdit" style="display:none; padding:0.65rem 1rem;">Cancel Edit</button>
+            </div>
+            <p id="rpMsg" style="font-size:0.85rem; margin:0.5rem 0 0 0;"></p>
+        </form>
+        <div class="stack" id="rosterList" style="margin-top:0.75rem;"></div>
+    </section>
+
+    <!-- HOME SHOWCASE MANAGER -->
+    <section class="card" id="showcaseSection" style="display:none;">
+        <h2>Home Showcase Images</h2>
+        <p class="sub">Control images shown in the homepage slider.</p>
+        <form id="showcaseForm">
+            <input type="url" id="shUrl" required placeholder="Image URL (https://...)">
+            <div class="grid-2">
+                <input type="text" id="shCaption" placeholder="Caption (optional)">
+                <input type="number" id="shOrder" value="10" placeholder="Sort Order">
+            </div>
+            <button type="submit" class="btn-gold"><i class="fa-solid fa-plus"></i> Add Showcase Image</button>
+            <p id="shMsg" style="font-size:0.85rem; margin:0.5rem 0 0 0;"></p>
+        </form>
+        <div class="stack" id="showcaseList" style="margin-top:0.75rem;"></div>
+    </section>
+
+    <!-- STAFF ACCOUNTS & ROLES -->
     <section class="card" id="staffSection" style="display:none;">
-        <h2>Staff & Role Management</h2>
-        <p class="sub">Lead Admin can add or remove staff accounts and review roles.</p>
+        <h2>Staff Accounts & Role Management</h2>
+        <p class="sub">Lead Admin controls accounts: Lead Admin (all), COO/CAO (major ops), HR (applications), Event Manager (events & news).</p>
         <form id="addStaffForm">
             <input type="text" id="newStaffUser" required placeholder="New staff username">
             <input type="password" id="newStaffPass" required minlength="8" placeholder="Password (min 8 chars)">
             <select id="newStaffRole">
-                <option value="reviewer">Reviewer</option>
-                <option value="coo">COO</option>
-                <option value="cao">CAO</option>
-                <option value="admin">Admin</option>
+                <option value="hr">HR (Applications Only)</option>
+                <option value="event_manager">Event Manager (Events & News Only)</option>
+                <option value="coo">COO (Major Ops + Apps + Events)</option>
+                <option value="cao">CAO (Major Ops + Apps + Events)</option>
+                <option value="admin">Admin (Lead Admin)</option>
+                <option value="reviewer">Reviewer (Applications)</option>
             </select>
             <button type="submit" class="btn-gold">Add Staff Account</button>
             <p id="staffMsg" style="font-size:0.85rem; margin:0.5rem 0 0 0;"></p>
@@ -142,6 +302,7 @@
         <div id="staffList" style="margin-top:0.75rem;"></div>
     </section>
 
+    <!-- EXAM CONFIG -->
     <section class="card" id="examSection" style="display:none;">
         <h2>Exam Timer & Rules</h2>
         <form id="examConfigForm">
@@ -158,6 +319,7 @@
         let currentView = 'pending';
         let currentRole = 'reviewer';
         let pendingDeleteTarget = null;
+        let cmsCache = { events: [], news: [], staff: [], roster: [], showcase: [] };
 
         const drawer = document.getElementById('drawer');
         const backdrop = document.getElementById('backdrop');
@@ -178,12 +340,7 @@
             deleteModal.classList.add('open');
             setTimeout(() => deleteReasonInput.focus(), 50);
         }
-
-        function closeDeleteModal() {
-            pendingDeleteTarget = null;
-            deleteModal.classList.remove('open');
-        }
-
+        function closeDeleteModal() { pendingDeleteTarget = null; deleteModal.classList.remove('open'); }
         document.getElementById('cancelDeleteBtn').onclick = closeDeleteModal;
         deleteModal.addEventListener('click', (e) => { if (e.target === deleteModal) closeDeleteModal(); });
 
@@ -197,21 +354,40 @@
             });
         });
 
+        function applyRolePermissions(role) {
+            currentRole = String(role || 'reviewer').toLowerCase();
+            const isOwnerOrAdmin = currentRole === 'owner' || currentRole === 'admin';
+            const isExecutive = isOwnerOrAdmin || currentRole === 'coo' || currentRole === 'cao';
+            const isHR = isExecutive || currentRole === 'hr' || currentRole === 'reviewer';
+            const isEvents = isExecutive || currentRole === 'event_manager';
+
+            document.getElementById('appsNavGroup').style.display = isHR ? 'block' : 'none';
+            document.getElementById('eventsNavGroup').style.display = isEvents ? 'block' : 'none';
+            document.getElementById('operationsNavGroup').style.display = isExecutive ? 'block' : 'none';
+            document.getElementById('leadNavGroup').style.display = isOwnerOrAdmin ? 'block' : 'none';
+
+            if (!isHR && isEvents) currentView = 'events';
+            else if (!isHR && isExecutive) currentView = 'staff_cards';
+            else if (isHR) currentView = 'pending';
+
+            document.querySelectorAll('.nav-item').forEach(b => b.classList.toggle('active', b.dataset.view === currentView));
+        }
+
+        function hideAllSections() {
+            ['appsSection','eventsSection','newsSection','staffCardsSection','rosterSection','showcaseSection','staffSection','examSection']
+                .forEach(id => { document.getElementById(id).style.display = 'none'; });
+        }
+
         function renderView() {
-            document.getElementById('appsSection').style.display = 'none';
-            document.getElementById('staffSection').style.display = 'none';
-            document.getElementById('examSection').style.display = 'none';
-            document.getElementById('actionNotice').textContent = '';
-            if (currentView === 'staff') {
-                document.getElementById('staffSection').style.display = 'block';
-                loadStaffList();
-                return;
-            }
-            if (currentView === 'exam') {
-                document.getElementById('examSection').style.display = 'block';
-                loadExamConfig();
-                return;
-            }
+            hideAllSections();
+            if (currentView === 'events') { document.getElementById('eventsSection').style.display = 'block'; loadCms('events'); return; }
+            if (currentView === 'news') { document.getElementById('newsSection').style.display = 'block'; loadCms('news'); return; }
+            if (currentView === 'staff_cards') { document.getElementById('staffCardsSection').style.display = 'block'; loadCms('staff'); return; }
+            if (currentView === 'roster') { document.getElementById('rosterSection').style.display = 'block'; loadCms('roster'); return; }
+            if (currentView === 'showcase') { document.getElementById('showcaseSection').style.display = 'block'; loadCms('showcase'); return; }
+            if (currentView === 'staff') { document.getElementById('staffSection').style.display = 'block'; loadStaffList(); return; }
+            if (currentView === 'exam') { document.getElementById('examSection').style.display = 'block'; loadExamConfig(); return; }
+
             const titles = {
                 pending: 'Applications — Received',
                 accepted: 'Applications — Accepted',
@@ -222,14 +398,6 @@
             document.getElementById('appsTitle').textContent = titles[currentView] || 'Applications';
             document.getElementById('appsSection').style.display = 'block';
             loadApplications();
-        }
-
-        function applyRolePermissions(role) {
-            currentRole = role || 'reviewer';
-            const isLead = currentRole === 'owner' || currentRole === 'admin';
-            document.getElementById('leadAdminLabel').style.display = isLead ? 'block' : 'none';
-            document.getElementById('leadAdminBtn').style.display = isLead ? 'flex' : 'none';
-            document.getElementById('addStaffForm').style.display = isLead ? 'block' : 'none';
         }
 
         document.getElementById('loginForm').addEventListener('submit', async (e) => {
@@ -260,7 +428,6 @@
         function escapeAttr(val) {
             return String(val ?? '').replace(/&/g, '&amp;').replace(/'/g, '&#39;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
         }
-
         function copyCode(code) {
             if (!code) return;
             navigator.clipboard?.writeText(code).catch(() => {});
@@ -268,26 +435,17 @@
             notice.style.color = '#fcd34d';
             notice.textContent = `Copied Request ID: ${code}`;
         }
-
         function formatAppDate(dateStr) {
             if (!dateStr) return '—';
             const d = new Date(dateStr);
             if (isNaN(d.getTime())) return String(dateStr);
-            return d.toLocaleString('en-US', {
-                month: 'short',
-                day: 'numeric',
-                year: 'numeric',
-                hour: 'numeric',
-                minute: '2-digit',
-                hour12: true
-            });
+            return d.toLocaleString('en-US', { month:'short', day:'numeric', year:'numeric', hour:'numeric', minute:'2-digit', hour12:true });
         }
 
         function actionButtonsHtml(app) {
             const st = app.status || 'pending';
             if (st === 'pending') {
-                return `
-                    <input type="text" id="reason-${app.id}" placeholder="Reject/Hold reason (optional)" style="margin-top:0.6rem;margin-bottom:0.2rem;">
+                return `<input type="text" id="reason-${app.id}" placeholder="Reject/Hold reason (optional)" style="margin-top:0.6rem;margin-bottom:0.2rem;">
                     <div class="actions">
                         <button class="btn-green" onclick="decide(${app.id},'accepted')"><i class="fa-solid fa-check"></i> Approve</button>
                         <button class="btn-blue" onclick="decide(${app.id},'on_hold')"><i class="fa-solid fa-pause"></i> Hold</button>
@@ -296,8 +454,7 @@
                     </div>`;
             }
             if (st === 'on_hold') {
-                return `
-                    <input type="text" id="reason-${app.id}" placeholder="Reject reason (optional)" style="margin-top:0.6rem;margin-bottom:0.2rem;">
+                return `<input type="text" id="reason-${app.id}" placeholder="Reject reason (optional)" style="margin-top:0.6rem;margin-bottom:0.2rem;">
                     <div class="actions">
                         <button class="btn-green" onclick="decide(${app.id},'accepted')"><i class="fa-solid fa-check"></i> Approve</button>
                         <button class="btn-red" onclick="decide(${app.id},'rejected')"><i class="fa-solid fa-xmark"></i> Reject</button>
@@ -305,10 +462,7 @@
                     </div>`;
             }
             if (st === 'rejected') {
-                return `
-                    <div class="actions">
-                        <button class="btn-amber" onclick="decide(${app.id},'pending')"><i class="fa-solid fa-rotate-left"></i> Revert to Pending</button>
-                    </div>`;
+                return `<div class="actions"><button class="btn-amber" onclick="decide(${app.id},'pending')"><i class="fa-solid fa-rotate-left"></i> Revert to Pending</button></div>`;
             }
             return '';
         }
@@ -320,8 +474,7 @@
                 const res = await fetch(`/api/admin/applications?status=${encodeURIComponent(currentView)}`, { credentials:'same-origin' });
                 const data = await res.json();
                 if (!res.ok) { stack.innerHTML = `<p class="sub" style="color:#fca5a5;">${data.error || 'Failed to load.'}</p>`; return; }
-                let items = data.applications || data || [];
-                items = items.filter(app => (app.status || 'pending') === currentView);
+                let items = (data.applications || data || []).filter(app => (app.status || 'pending') === currentView);
                 if (!items.length) { stack.innerHTML = '<p class="sub">No applications in this filter.</p>'; return; }
                 stack.innerHTML = items.map(app => {
                     const st = app.status || 'pending';
@@ -330,26 +483,16 @@
                     const label = escapeAttr(app.pilot_name || code);
                     const appliedDate = formatAppDate(app.created_at || app.applied_at || app.submitted_at);
                     const badgeClass = isDeleted ? 'badge badge-deleted' : 'badge';
-                    const delBtn = !isDeleted
-                        ? `<button class="btn-icon-del" title="Move to Deleted History" onclick="openDeleteModal(${app.id}, '${label}')"><i class="fa-solid fa-trash"></i></button>`
-                        : '';
+                    const delBtn = !isDeleted ? `<button class="btn-icon-del" title="Move to Deleted History" onclick="openDeleteModal(${app.id}, '${label}')"><i class="fa-solid fa-trash"></i></button>` : '';
                     const reasonText = app.delete_reason || app.reject_reason || '';
                     const deletedStamp = isDeleted && app.deleted_at ? `<br><span style="color:#94a3b8;">Deleted at: ${formatAppDate(app.deleted_at)}</span>` : '';
-                    return `
-                    <div class="app-item">
+                    return `<div class="app-item">
                         <div class="app-head">
-                            <div class="app-head-left">
-                                <strong>${escapeAttr(app.pilot_name || 'Pilot')}</strong>
-                                <span class="app-date">${appliedDate}</span>
-                            </div>
-                            <div class="app-head-right">
-                                <span class="${badgeClass}">${st.replace('_',' ')}</span>
-                                ${delBtn}
-                            </div>
+                            <div class="app-head-left"><strong>${escapeAttr(app.pilot_name || 'Pilot')}</strong><span class="app-date">${appliedDate}</span></div>
+                            <div class="app-head-right"><span class="${badgeClass}">${st.replace('_',' ')}</span>${delBtn}</div>
                         </div>
                         <div style="font-size:0.84rem;color:#cbd5e1;line-height:1.5;">
-                            Request ID: <code>${escapeAttr(code)}</code>
-                            <button type="button" class="btn-copy-inline" onclick="copyCode('${escapeAttr(code)}')"><i class="fa-regular fa-copy"></i> Copy</button>
+                            Request ID: <code>${escapeAttr(code)}</code> <button type="button" class="btn-copy-inline" onclick="copyCode('${escapeAttr(code)}')"><i class="fa-regular fa-copy"></i> Copy</button>
                             · IFC: <strong>${escapeAttr(app.ifc_name||'—')}</strong> · Grade: <strong>${app.claimed_grade??'—'}</strong><br>
                             Discord: ${escapeAttr(app.discord_id||'—')} · Email: ${escapeAttr(app.email||'—')}
                             ${reasonText ? `<br><span style="color:#fca5a5;">${isDeleted ? 'Delete Reason' : 'Note'}: ${escapeAttr(reasonText)}</span>` : ''}
@@ -363,135 +506,275 @@
 
         async function regenerateCode(id) {
             const notice = document.getElementById('actionNotice');
-            notice.style.color = '#e2e8f0';
-            notice.textContent = 'Generating new Request ID...';
-            try {
-                const res = await fetch('/api/admin/decision', {
-                    method: 'POST',
-                    credentials: 'same-origin',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ id, action: 'regenerate_code' })
-                });
-                const data = await res.json();
-                if (!res.ok) {
-                    notice.style.color = '#fca5a5';
-                    notice.textContent = data.error || 'Could not regenerate code.';
-                    return;
-                }
-                notice.style.color = '#4ade80';
-                notice.textContent = `New Request ID issued: ${data.application?.lookup_code || ''}`;
-                loadApplications();
-            } catch (err) {
-                notice.style.color = '#fca5a5';
-                notice.textContent = `Network error: ${err.message}`;
-            }
+            const res = await fetch('/api/admin/decision', { method:'POST', credentials:'same-origin', headers:{'Content-Type':'application/json'}, body:JSON.stringify({ id, action:'regenerate_code' }) });
+            const data = await res.json();
+            notice.style.color = res.ok ? '#4ade80' : '#fca5a5';
+            notice.textContent = res.ok ? `New Request ID issued: ${data.application?.lookup_code || ''}` : (data.error || 'Could not regenerate code.');
+            if (res.ok) loadApplications();
         }
 
         document.getElementById('confirmDeleteBtn').addEventListener('click', async () => {
             if (!pendingDeleteTarget) return;
             const reason = deleteReasonInput.value.trim();
-            if (!reason) {
-                deleteModalError.textContent = 'Please enter a reason before deleting.';
-                deleteReasonInput.focus();
-                return;
-            }
-            const { id } = pendingDeleteTarget;
-            const notice = document.getElementById('actionNotice');
+            if (!reason) { deleteModalError.textContent = 'Please enter a reason before deleting.'; return; }
             const confirmBtn = document.getElementById('confirmDeleteBtn');
             confirmBtn.disabled = true;
-            deleteModalError.textContent = '';
-            notice.style.color = '#e2e8f0';
-            notice.textContent = 'Moving to Deleted history...';
-            try {
-                const res = await fetch('/api/admin/decision', {
-                    method: 'POST',
-                    credentials: 'same-origin',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        id,
-                        status: 'deleted',
-                        delete_reason: reason,
-                        reject_reason: reason,
-                        send_webhook: false
-                    })
-                });
-                const raw = await res.text();
-                let data = {};
-                try { data = JSON.parse(raw); } catch {}
-                if (!res.ok) {
-                    deleteModalError.textContent = data.error || `Error ${res.status}: ${raw.slice(0,120)}`;
-                    notice.style.color = '#fca5a5';
-                    notice.textContent = data.error || 'Could not delete record.';
-                    return;
-                }
-                closeDeleteModal();
-                notice.style.color = '#4ade80';
-                notice.textContent = 'Moved to Deleted history (24h re-apply cooldown active).';
-                loadApplications();
-            } catch (err) {
-                deleteModalError.textContent = `Network error: ${err.message}`;
-            } finally {
-                confirmBtn.disabled = false;
-            }
-        });
-
-        async function decide(id, status) {
-            const notice = document.getElementById('actionNotice');
-            const reasonEl = document.getElementById(`reason-${id}`);
-            const sendWebhook = document.getElementById('webhookToggle').checked;
-            notice.style.color = '#e2e8f0';
-            notice.textContent = 'Saving...';
             try {
                 const res = await fetch('/api/admin/decision', {
                     method:'POST', credentials:'same-origin', headers:{'Content-Type':'application/json'},
-                    body:JSON.stringify({ id, status, reject_reason: reasonEl ? reasonEl.value.trim() : '', send_webhook: sendWebhook })
+                    body:JSON.stringify({ id:pendingDeleteTarget.id, status:'deleted', delete_reason:reason, reject_reason:reason, send_webhook:false })
                 });
-                const raw = await res.text();
-                let data = {};
-                try { data = JSON.parse(raw); } catch {}
-                if (!res.ok) { notice.style.color = '#fca5a5'; notice.textContent = data.error || `Error ${res.status}: ${raw.slice(0,120)}`; return; }
-                notice.style.color = '#4ade80';
-                notice.textContent = `Updated to ${status.replace('_',' ')}.`;
+                const data = await res.json().catch(()=>({}));
+                if (!res.ok) { deleteModalError.textContent = data.error || 'Could not delete record.'; return; }
+                closeDeleteModal();
+                document.getElementById('actionNotice').style.color = '#4ade80';
+                document.getElementById('actionNotice').textContent = 'Moved to Deleted history (24h cooldown active).';
                 loadApplications();
-            } catch (err) { notice.style.color = '#fca5a5'; notice.textContent = `Network error: ${err.message}`; }
+            } finally { confirmBtn.disabled = false; }
+        });
+
+        async function decide(id, status) {
+            const reasonEl = document.getElementById(`reason-${id}`);
+            const sendWebhook = document.getElementById('webhookToggle').checked;
+            const res = await fetch('/api/admin/decision', {
+                method:'POST', credentials:'same-origin', headers:{'Content-Type':'application/json'},
+                body:JSON.stringify({ id, status, reject_reason: reasonEl ? reasonEl.value.trim() : '', send_webhook: sendWebhook })
+            });
+            const data = await res.json().catch(()=>({}));
+            const notice = document.getElementById('actionNotice');
+            notice.style.color = res.ok ? '#4ade80' : '#fca5a5';
+            notice.textContent = res.ok ? `Updated to ${status.replace('_',' ')}.` : (data.error || 'Update failed.');
+            if (res.ok) loadApplications();
         }
+
+        // CMS Handlers
+        async function loadCms(resource) {
+            const res = await fetch(`/api/admin/cms?resource=${encodeURIComponent(resource)}`, { credentials:'same-origin' });
+            const data = await res.json().catch(()=>({}));
+            if (!res.ok) return;
+            cmsCache[resource] = data.items || [];
+            if (resource === 'events') renderEventsList();
+            if (resource === 'news') renderNewsList();
+            if (resource === 'staff') renderStaffCardsList();
+            if (resource === 'roster') renderRosterList();
+            if (resource === 'showcase') renderShowcaseList();
+        }
+
+        function renderEventsList() {
+            const el = document.getElementById('eventsList');
+            el.innerHTML = cmsCache.events.map(ev => `
+                <div class="cms-item">
+                    ${ev.banner_url ? `<img src="${escapeAttr(ev.banner_url)}" class="cms-thumb" alt="">` : ''}
+                    <strong>${escapeAttr(ev.title)}</strong> <span class="badge">${escapeAttr(ev.event_date)}</span>
+                    <p class="sub" style="margin:0.35rem 0;">${escapeAttr(ev.description)}</p>
+                    ${ev.schedule_at ? `<div class="app-date">Scheduled: ${formatAppDate(ev.schedule_at)}</div>` : ''}
+                    <div class="actions" style="justify-content:flex-start;">
+                        <button class="btn-ghost" onclick="editEvent(${ev.id})"><i class="fa-solid fa-pen"></i> Edit</button>
+                        <button class="btn-red" onclick="deleteCms('events',${ev.id})"><i class="fa-solid fa-trash"></i> Delete</button>
+                    </div>
+                </div>`).join('') || '<p class="sub">No events yet.</p>';
+        }
+        window.editEvent = (id) => {
+            const ev = cmsCache.events.find(x => x.id === id); if (!ev) return;
+            document.getElementById('eventEditId').value = ev.id;
+            document.getElementById('eventTitle').value = ev.title;
+            document.getElementById('eventDate').value = ev.event_date;
+            document.getElementById('eventTime').value = ev.event_time || '04:30Z';
+            document.getElementById('eventType').value = ev.event_type || 'Cargo Run';
+            document.getElementById('eventServer').value = ev.server_name || 'Expert Server';
+            document.getElementById('eventBanner').value = ev.banner_url || '';
+            document.getElementById('eventDetailsUrl').value = ev.details_url || '';
+            document.getElementById('eventDesc').value = ev.description || '';
+            document.getElementById('eventCancelEdit').style.display = 'inline-flex';
+        };
+        document.getElementById('eventCancelEdit').onclick = () => { document.getElementById('eventForm').reset(); document.getElementById('eventEditId').value=''; document.getElementById('eventCancelEdit').style.display='none'; };
+        document.getElementById('eventForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const editId = document.getElementById('eventEditId').value;
+            const payload = {
+                resource:'events', id: editId ? Number(editId) : undefined,
+                title:document.getElementById('eventTitle').value.trim(),
+                event_date:document.getElementById('eventDate').value.trim(),
+                event_time:document.getElementById('eventTime').value.trim(),
+                event_type:document.getElementById('eventType').value.trim(),
+                server_name:document.getElementById('eventServer').value.trim(),
+                banner_url:document.getElementById('eventBanner').value.trim(),
+                details_url:document.getElementById('eventDetailsUrl').value.trim(),
+                schedule_at:document.getElementById('eventSchedule').value || null,
+                description:document.getElementById('eventDesc').value.trim()
+            };
+            const res = await fetch('/api/admin/cms', { method: editId?'PATCH':'POST', credentials:'same-origin', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload) });
+            const msg = document.getElementById('eventMsg');
+            msg.style.color = res.ok ? '#4ade80' : '#fca5a5';
+            msg.textContent = res.ok ? 'Event saved.' : 'Failed to save event.';
+            if (res.ok) { document.getElementById('eventCancelEdit').click(); loadCms('events'); }
+        });
+
+        function renderNewsList() {
+            const el = document.getElementById('newsList');
+            el.innerHTML = cmsCache.news.map(n => `
+                <div class="cms-item">
+                    ${n.banner_url ? `<img src="${escapeAttr(n.banner_url)}" class="cms-thumb" alt="">` : ''}
+                    <strong>${escapeAttr(n.title)}</strong>
+                    <p class="sub" style="margin:0.35rem 0;">${escapeAttr(n.description)}</p>
+                    ${n.schedule_at ? `<div class="app-date">Scheduled: ${formatAppDate(n.schedule_at)}</div>` : ''}
+                    <div class="actions" style="justify-content:flex-start;">
+                        <button class="btn-red" onclick="deleteCms('news',${n.id})"><i class="fa-solid fa-trash"></i> Delete</button>
+                    </div>
+                </div>`).join('') || '<p class="sub">No news yet.</p>';
+        }
+        document.getElementById('newsForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const res = await fetch('/api/admin/cms', {
+                method:'POST', credentials:'same-origin', headers:{'Content-Type':'application/json'},
+                body:JSON.stringify({ resource:'news', title:document.getElementById('newsTitle').value.trim(), banner_url:document.getElementById('newsBanner').value.trim(), schedule_at:document.getElementById('newsSchedule').value || null, description:document.getElementById('newsDesc').value.trim() })
+            });
+            const msg = document.getElementById('newsMsg');
+            msg.style.color = res.ok ? '#4ade80' : '#fca5a5';
+            msg.textContent = res.ok ? 'News saved.' : 'Failed to save news.';
+            if (res.ok) { e.target.reset(); loadCms('news'); }
+        });
+
+        function renderStaffCardsList() {
+            const el = document.getElementById('staffCardsList');
+            el.innerHTML = cmsCache.staff.map(s => `
+                <div class="cms-item">
+                    <div class="app-head">
+                        <div><strong>${escapeAttr(s.name)}</strong> <span class="badge">${escapeAttr(s.role)}</span> <span class="app-date">${escapeAttr(s.callsign)} · @${escapeAttr(s.ifc_name)}</span></div>
+                        <span class="app-date">Order: ${s.sort_order}</span>
+                    </div>
+                    <p class="sub" style="margin:0.25rem 0 0.5rem 0;">${escapeAttr(s.description)}</p>
+                    <div class="actions" style="justify-content:flex-start;">
+                        <button class="btn-ghost" onclick="editStaffCard(${s.id})"><i class="fa-solid fa-pen"></i> Edit</button>
+                        <button class="btn-red" onclick="deleteCms('staff',${s.id})"><i class="fa-solid fa-trash"></i> Delete</button>
+                    </div>
+                </div>`).join('') || '<p class="sub">No staff cards in DB yet.</p>';
+        }
+        window.editStaffCard = (id) => {
+            const s = cmsCache.staff.find(x => x.id === id); if (!s) return;
+            document.getElementById('staffCardEditId').value = s.id;
+            document.getElementById('scName').value = s.name;
+            document.getElementById('scRole').value = s.role;
+            document.getElementById('scCallsign').value = s.callsign;
+            document.getElementById('scIfc').value = s.ifc_name;
+            document.getElementById('scOrder').value = s.sort_order ?? 10;
+            document.getElementById('scDesc').value = s.description;
+            document.getElementById('scCancelEdit').style.display = 'inline-flex';
+        };
+        document.getElementById('scCancelEdit').onclick = () => { document.getElementById('staffCardForm').reset(); document.getElementById('staffCardEditId').value=''; document.getElementById('scCancelEdit').style.display='none'; };
+        document.getElementById('staffCardForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const editId = document.getElementById('staffCardEditId').value;
+            const res = await fetch('/api/admin/cms', {
+                method: editId?'PATCH':'POST', credentials:'same-origin', headers:{'Content-Type':'application/json'},
+                body:JSON.stringify({ resource:'staff', id:editId?Number(editId):undefined, name:document.getElementById('scName').value.trim(), role:document.getElementById('scRole').value.trim(), callsign:document.getElementById('scCallsign').value.trim(), ifc_name:document.getElementById('scIfc').value.trim(), sort_order:Number(document.getElementById('scOrder').value), description:document.getElementById('scDesc').value.trim() })
+            });
+            const msg = document.getElementById('scMsg');
+            msg.style.color = res.ok ? '#4ade80' : '#fca5a5';
+            msg.textContent = res.ok ? 'Staff card saved.' : 'Failed to save staff card.';
+            if (res.ok) { document.getElementById('scCancelEdit').click(); loadCms('staff'); }
+        });
+        document.getElementById('shuffleStaffBtn').onclick = async () => {
+            await fetch('/api/admin/cms', { method:'PATCH', credentials:'same-origin', headers:{'Content-Type':'application/json'}, body:JSON.stringify({ resource:'staff', action:'shuffle' }) });
+            loadCms('staff');
+        };
+
+        function renderRosterList() {
+            const el = document.getElementById('rosterList');
+            el.innerHTML = cmsCache.roster.map(p => `
+                <div class="cms-item">
+                    <div class="app-head">
+                        <div><strong>${escapeAttr(p.nickname)}</strong> <span class="badge">${escapeAttr(p.callsign)}</span> <span class="app-date">${escapeAttr(p.rank)} · ${p.hours} hrs</span></div>
+                        <span class="app-date">Tier: ${p.tier_order} · ${escapeAttr(p.status)}</span>
+                    </div>
+                    <div class="actions" style="justify-content:flex-start;">
+                        <button class="btn-ghost" onclick="editRosterPilot(${p.id})"><i class="fa-solid fa-pen"></i> Edit / Position</button>
+                        <button class="btn-red" onclick="deleteCms('roster',${p.id})"><i class="fa-solid fa-trash"></i> Delete</button>
+                    </div>
+                </div>`).join('') || '<p class="sub">No roster pilots in DB yet.</p>';
+        }
+        window.editRosterPilot = (id) => {
+            const p = cmsCache.roster.find(x => x.id === id); if (!p) return;
+            document.getElementById('rosterEditId').value = p.id;
+            document.getElementById('rpCallsign').value = p.callsign;
+            document.getElementById('rpNickname').value = p.nickname;
+            document.getElementById('rpRank').value = p.rank;
+            document.getElementById('rpHours').value = p.hours;
+            document.getElementById('rpStatus').value = p.status || 'Active';
+            document.getElementById('rpTier').value = p.tier_order ?? 200;
+            document.getElementById('rpIfc').value = p.ifc_name;
+            document.getElementById('rpPfp').value = p.pfp_url || '';
+            document.getElementById('rpCancelEdit').style.display = 'inline-flex';
+        };
+        document.getElementById('rpCancelEdit').onclick = () => { document.getElementById('rosterForm').reset(); document.getElementById('rosterEditId').value=''; document.getElementById('rpCancelEdit').style.display='none'; };
+        document.getElementById('rosterForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const editId = document.getElementById('rosterEditId').value;
+            const res = await fetch('/api/admin/cms', {
+                method: editId?'PATCH':'POST', credentials:'same-origin', headers:{'Content-Type':'application/json'},
+                body:JSON.stringify({ resource:'roster', id:editId?Number(editId):undefined, callsign:document.getElementById('rpCallsign').value.trim(), nickname:document.getElementById('rpNickname').value.trim(), rank:document.getElementById('rpRank').value.trim(), hours:Number(document.getElementById('rpHours').value), status:document.getElementById('rpStatus').value, tier_order:Number(document.getElementById('rpTier').value), ifc_name:document.getElementById('rpIfc').value.trim(), pfp_url:document.getElementById('rpPfp').value.trim() || undefined })
+            });
+            const msg = document.getElementById('rpMsg');
+            msg.style.color = res.ok ? '#4ade80' : '#fca5a5';
+            msg.textContent = res.ok ? 'Pilot saved.' : 'Failed to save pilot.';
+            if (res.ok) { document.getElementById('rpCancelEdit').click(); loadCms('roster'); }
+        });
+
+        function renderShowcaseList() {
+            const el = document.getElementById('showcaseList');
+            el.innerHTML = cmsCache.showcase.map(s => `
+                <div class="cms-item">
+                    <img src="${escapeAttr(s.image_url)}" class="cms-thumb" alt="">
+                    <div class="app-head">
+                        <div><strong>${escapeAttr(s.caption || 'Showcase Slide')}</strong> <span class="app-date">Order: ${s.sort_order}</span></div>
+                        <button class="btn-red" onclick="deleteCms('showcase',${s.id})"><i class="fa-solid fa-trash"></i> Remove</button>
+                    </div>
+                </div>`).join('') || '<p class="sub">No showcase slides in DB yet.</p>';
+        }
+        document.getElementById('showcaseForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const res = await fetch('/api/admin/cms', {
+                method:'POST', credentials:'same-origin', headers:{'Content-Type':'application/json'},
+                body:JSON.stringify({ resource:'showcase', image_url:document.getElementById('shUrl').value.trim(), caption:document.getElementById('shCaption').value.trim(), sort_order:Number(document.getElementById('shOrder').value) })
+            });
+            const msg = document.getElementById('shMsg');
+            msg.style.color = res.ok ? '#4ade80' : '#fca5a5';
+            msg.textContent = res.ok ? 'Showcase image added.' : 'Failed to add image.';
+            if (res.ok) { e.target.reset(); loadCms('showcase'); }
+        });
+
+        window.deleteCms = async (resource, id) => {
+            if (!confirm('Delete this item?')) return;
+            const res = await fetch(`/api/admin/cms?resource=${encodeURIComponent(resource)}&id=${encodeURIComponent(id)}`, { method:'DELETE', credentials:'same-origin' });
+            if (res.ok) loadCms(resource);
+        };
 
         async function loadStaffList() {
             const listEl = document.getElementById('staffList');
-            listEl.innerHTML = '<p class="sub">Loading staff...</p>';
-            try {
-                const res = await fetch('/api/admin/staff', { credentials:'same-origin' });
-                if (!res.ok) { listEl.innerHTML = '<p class="sub">Staff list unavailable.</p>'; return; }
-                const data = await res.json();
-                const users = data.staff || data.users || data || [];
-                if (!Array.isArray(users) || !users.length) { listEl.innerHTML = '<p class="sub">No staff accounts listed.</p>'; return; }
-                const canManage = currentRole === 'owner' || currentRole === 'admin';
-                listEl.innerHTML = users.map(u => `
-                    <div class="staff-row">
-                        <div>
-                            <strong>${escapeAttr(u.username)}</strong>
-                            <span class="badge" style="margin-left:0.4rem;">${escapeAttr(u.role || 'reviewer')}</span>
-                        </div>
-                        ${canManage && u.role !== 'owner' ? `<button class="btn-ghost" onclick="removeStaff(${u.id})"><i class="fa-solid fa-trash"></i> Remove</button>` : ''}
-                    </div>
-                `).join('');
-            } catch { listEl.innerHTML = '<p class="sub">Could not load staff.</p>'; }
+            const res = await fetch('/api/admin/staff', { credentials:'same-origin' });
+            if (!res.ok) { listEl.innerHTML = '<p class="sub">Staff list unavailable.</p>'; return; }
+            const data = await res.json();
+            const users = data.staff || [];
+            const canManage = currentRole === 'owner' || currentRole === 'admin';
+            listEl.innerHTML = users.map(u => `
+                <div class="staff-row">
+                    <div><strong>${escapeAttr(u.username)}</strong> <span class="badge" style="margin-left:0.4rem;">${escapeAttr(u.role)}</span></div>
+                    ${canManage && u.role !== 'owner' ? `<button class="btn-ghost" onclick="removeStaff(${u.id})"><i class="fa-solid fa-trash"></i> Remove</button>` : ''}
+                </div>`).join('');
         }
-
-        async function removeStaff(id) {
+        window.removeStaff = async (id) => {
             if (!confirm('Remove this staff account?')) return;
             const res = await fetch(`/api/admin/staff?id=${encodeURIComponent(id)}`, { method:'DELETE', credentials:'same-origin' });
             if (res.ok) loadStaffList();
-        }
-
+        };
         document.getElementById('addStaffForm').addEventListener('submit', async (e) => {
             e.preventDefault();
-            const msg = document.getElementById('staffMsg');
             const res = await fetch('/api/admin/staff', {
                 method:'POST', credentials:'same-origin', headers:{'Content-Type':'application/json'},
                 body:JSON.stringify({ username:document.getElementById('newStaffUser').value.trim(), password:document.getElementById('newStaffPass').value, role:document.getElementById('newStaffRole').value })
             });
             const data = await res.json();
+            const msg = document.getElementById('staffMsg');
             msg.style.color = res.ok ? '#4ade80' : '#fca5a5';
             msg.textContent = res.ok ? 'Staff account created.' : (data.error || 'Error creating staff.');
             if (res.ok) { e.target.reset(); loadStaffList(); }
@@ -506,14 +789,13 @@
             if (data.max_attempts) document.getElementById('examAttempts').value = data.max_attempts;
             if (data.rules_text) document.getElementById('examRules').value = data.rules_text;
         }
-
         document.getElementById('examConfigForm').addEventListener('submit', async (e) => {
             e.preventDefault();
-            const msg = document.getElementById('examMsg');
             const res = await fetch('/api/admin/exam', {
                 method:'POST', credentials:'same-origin', headers:{'Content-Type':'application/json'},
                 body:JSON.stringify({ duration_mins:Number(document.getElementById('examDuration').value), pass_percent:Number(document.getElementById('examPass').value), max_attempts:Number(document.getElementById('examAttempts').value), rules_text:document.getElementById('examRules').value.trim() })
             });
+            const msg = document.getElementById('examMsg');
             msg.style.color = res.ok ? '#4ade80' : '#fca5a5';
             msg.textContent = res.ok ? 'Exam settings saved.' : 'Could not save exam settings.';
         });
