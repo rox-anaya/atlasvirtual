@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Apply for Pilot | Atlas Virtual</title>
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
     <link rel="manifest" href="manifest.json">
@@ -27,6 +27,44 @@
             color: #fff; box-sizing: border-box;
         }
         .av-form { display: flex; flex-direction: column; gap: 0.85rem; max-width: 500px; margin: 0 auto; }
+        .av-submit-btn {
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            gap: 0.45rem;
+            width: auto !important;
+            min-width: 220px;
+            max-width: 320px;
+            margin: 0.35rem auto 0 auto !important;
+            padding: 0.78rem 1.4rem;
+            cursor: pointer;
+        }
+        .av-status-pill {
+            display: inline-block;
+            padding: 0.28rem 0.9rem;
+            border-radius: 999px;
+            font-weight: 800;
+            font-size: 0.82rem;
+            letter-spacing: 0.04em;
+        }
+        .av-status-pending { background: #FCA311; color: #0f1a33; }
+        .av-status-neutral {
+            background: rgba(255, 255, 255, 0.08);
+            color: #e2e8f0;
+            border: 1px solid rgba(255, 255, 255, 0.26);
+        }
+        .av-status-rejected {
+            background: rgba(239, 68, 68, 0.16);
+            color: #fca5a5;
+            border: 1px solid rgba(239, 68, 68, 0.45);
+        }
+        .av-lookup-note {
+            display: block;
+            text-align: center;
+            color: #94a3b8 !important;
+            font-size: 0.76rem;
+            margin-top: 0.65rem;
+        }
     </style>
 </head>
 <body>
@@ -86,7 +124,7 @@
 
                 <div class="av-note">Don't forget to save your Request ID after submitting.</div>
 
-                <button type="submit" id="applySubmitBtn" class="btn-primary glass-btn" style="width:100%; margin-top:0.2rem; cursor:pointer;">
+                <button type="submit" id="applySubmitBtn" class="btn-primary glass-btn av-submit-btn">
                     Submit Application <i class="fa-solid fa-paper-plane"></i>
                 </button>
                 <p id="applyMessage" style="text-align:center; font-size:0.9rem; margin:0.25rem 0 0 0; min-height:1rem;"></p>
@@ -96,7 +134,7 @@
                 <div style="font-size:0.78rem; color:#e2e8f0; text-transform:uppercase;">Your Request ID</div>
                 <div style="display:flex; align-items:center; justify-content:center; gap:0.5rem; margin:0.45rem 0;">
                     <code id="receiptCode" style="font-size:1.15rem; font-weight:800; color:#FCA311; background:rgba(0,0,0,0.35); padding:0.3rem 0.7rem; border-radius:8px;">—</code>
-                    <button type="button" id="copyIdBtn" style="padding:0.3rem 0.6rem; font-size:0.75rem; font-weight:700; border-radius:8px; border:1px solid #FCA311; background:rgba(252,163,17,0.25); color:#fff; cursor:pointer;">Copy</button>
+                    <button type="button" id="copyIdBtn" style="padding:0.3rem 0.6rem; font-size:0.75rem; font-weight:700; border-radius:8px; border:1px solid #FCA311; background:rgba(252,163,17,0.25); color:#fff; cursor:pointer;"><i class="fa-regular fa-copy"></i> Copy</button>
                 </div>
                 <div class="av-note">Active only until staff takes a final action (Approve or Reject).</div>
             </div>
@@ -108,9 +146,14 @@
             <form id="statusCheckForm" class="av-form">
                 <input class="av-input" type="text" id="statusIfcInput" required placeholder="IFC Name">
                 <input class="av-input" type="text" id="statusIdInput" required placeholder="Request ID (e.g. AV-4829)" style="text-transform:uppercase;">
-                <button type="submit" id="statusCheckBtn" class="btn-primary glass-btn" style="width:100%; cursor:pointer;">Check Status</button>
+                <button type="submit" id="statusCheckBtn" class="btn-primary glass-btn av-submit-btn">
+                    <i class="fa-solid fa-magnifying-glass"></i> Check Status
+                </button>
             </form>
             <div id="statusResult" style="max-width:500px; margin:0.85rem auto 0 auto; text-align:center; font-size:0.9rem;"></div>
+            <small class="av-lookup-note">
+                <i class="fa-solid fa-circle-info"></i> Note: Request ID expired means your application was rejected.
+            </small>
         </div>
     </main>
 
@@ -181,7 +224,11 @@
         document.getElementById('copyIdBtn').addEventListener('click', async () => {
             const code = document.getElementById('receiptCode').textContent.trim();
             const btn = document.getElementById('copyIdBtn');
-            try { await navigator.clipboard.writeText(code); btn.textContent = 'Copied'; setTimeout(() => { btn.textContent = 'Copy'; }, 2000); } catch {}
+            try {
+                await navigator.clipboard.writeText(code);
+                btn.innerHTML = '<i class="fa-solid fa-check"></i> Copied';
+                setTimeout(() => { btn.innerHTML = '<i class="fa-regular fa-copy"></i> Copy'; }, 2000);
+            } catch {}
         });
 
         document.getElementById('statusCheckForm').addEventListener('submit', async (e) => {
@@ -191,13 +238,23 @@
             const ifc = document.getElementById('statusIfcInput').value.trim();
             const id = document.getElementById('statusIdInput').value.trim().toUpperCase();
             btn.disabled = true;
-            out.innerHTML = '<span style="color:#cbd5e1;">Checking...</span>';
+            out.innerHTML = '<span style="color:#cbd5e1;"><i class="fa-solid fa-spinner fa-spin"></i> Checking...</span>';
             try {
                 const res = await fetch(`/api/status?id=${encodeURIComponent(id)}&ifc_name=${encodeURIComponent(ifc)}`);
                 const data = await res.json();
-                if (!res.ok) { out.innerHTML = `<span style="color:#fca5a5;">${data.error || 'Not found or expired.'}</span>`; return; }
-                const st = (data.status || 'pending').toUpperCase().replace('_', ' ');
-                out.innerHTML = `<span style="display:inline-block;padding:0.25rem 0.8rem;border-radius:999px;font-weight:800;background:#FCA311;color:#0f1a33;">${st}</span>`;
+                if (!res.ok) {
+                    out.innerHTML = `<span style="color:#fca5a5;">${data.error || 'Not found or expired.'}</span>`;
+                    return;
+                }
+                const rawStatus = String(data.status || data.application?.status || 'pending').toLowerCase();
+                const label = rawStatus.replace('_', ' ').toUpperCase();
+                let pillClass = 'av-status-pending';
+                if (rawStatus === 'accepted' || rawStatus === 'on_hold') {
+                    pillClass = 'av-status-neutral';
+                } else if (rawStatus === 'rejected') {
+                    pillClass = 'av-status-rejected';
+                }
+                out.innerHTML = `<span class="av-status-pill ${pillClass}">${label}</span>`;
             } catch {
                 out.innerHTML = '<span style="color:#fca5a5;">Network error.</span>';
             } finally {
