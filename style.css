@@ -817,9 +817,11 @@ main {
 .event-banner-wrapper,
 .news-banner-wrapper {
     width: 100%;
-    max-height: 320px;
+    aspect-ratio: 16 / 9;
+    max-height: none;
     overflow: hidden;
     border-radius: 12px;
+    background: #0d1527;
 }
 
 .event-banner-wrapper img,
@@ -829,7 +831,6 @@ main {
     object-fit: cover;
     display: block;
 }
-
 .event-details-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
