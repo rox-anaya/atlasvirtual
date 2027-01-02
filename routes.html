@@ -165,4 +165,138 @@
     <!-- FOOTER -->
     <footer class="glass-footer">
         <div class="footer-grid">
-            <div class="
+            <div class="footer-brand">
+                <img src="https://res.cloudinary.com/dsfwafyc2/image/upload/v1783704335/Picsart_26-07-09_09-13-49-532_cerqdw.png" alt="Atlas Virtual Logo" class="footer-logo">
+            </div>
+            <div class="footer-nav">
+                <h4>Navigation</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="staff.html">Staff</a></li>
+                    <li><a href="fleet.html">Fleet</a></li>
+                    <li><a href="event.html">Events</a></li>
+                    <li><a href="routes.html">Routes</a></li>
+                    <li><a href="rank.html">Ranks</a></li>
+                    <li><a href="training.html">Training</a></li>
+                    <li><a href="apply.html">Apply</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-community">
+                <h4>Community</h4>
+                <ul>
+                    <li><a href="https://community.infiniteflight.com/" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-discourse"></i> IFC Forum</a></li>
+                    <li><a href="https://community.infiniteflight.com/t/atlas-virtual-home-of-the-giants-official-thread" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-comments"></i> IFC Thread</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p class="copyright-text">© 2026 Atlas Virtual — Built for the Infinite Flight Community</p>
+            <p class="disclaimer copyright-text">Atlas Virtual is in no way related to the real-world Atlas Air. All trademarks and logos remain the property of their respective owners.</p>
+            
+            <hr class="pride-divider">
+            <p class="kannadiga-pride">Proudly Indian & Kannadiga <i class="fa-solid fa-flag text-gold"></i></p>
+        </div>
+    </footer>
+
+    <!-- SCROLL ANIMATION JS -->
+    <script src="app.js"></script>
+
+    <!-- 3D GLOBE & CMS ROUTES SYNC -->
+    <script>
+        async function loadRoutesFromCms() {
+            const container = document.getElementById('routes-data-container');
+            if (!container) return;
+            try {
+                const res = await fetch('/api/cms?resource=routes');
+                if (!res.ok) return;
+                const data = await res.json();
+                const routes = Array.isArray(data.routes) ? data.routes : [];
+                if (!routes.length) return;
+
+                container.innerHTML = routes.map(r => {
+                    const isPax = String(r.flight_type || '').toLowerCase().includes('pax');
+                    const tagClass = isPax ? 'tag-pax' : 'tag-cargo';
+                    return `
+                        <div class="route-list-item">
+                            <div class="route-airports">
+                                <span class="apt-code text-gold">${r.origin_icao}</span>
+                                <i class="fa-solid fa-plane route-arrow"></i>
+                                <span class="apt-code text-gold">${r.destination_icao}</span>
+                            </div>
+                            <div class="route-details">
+                                <span class="route-flight-num">${r.flight_number}</span>
+                                <span class="route-aircraft">${r.aircraft}</span>
+                                <span class="fleet-tag ${tagClass}" style="font-size: 0.65rem; padding: 0.2rem 0.5rem;">${r.flight_type || 'Cargo'}</span>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            } catch {}
+        }
+
+        document.addEventListener("DOMContentLoaded", function() {
+            loadRoutesFromCms();
+
+            const container = document.getElementById('globe-container');
+            if (container && typeof Globe === 'function') {
+                const hubsData = [
+                    { lat: 61.1743, lng: -149.9960, name: "Anchorage (PANC)", color: "#FCA311" },
+                    { lat: 25.7959, lng: -80.2870, name: "Miami (KMIA)", color: "#00E5FF" },
+                    { lat: 40.6413, lng: -73.7781, name: "New York (KJFK)", color: "#00E5FF" },
+                    { lat: 33.9416, lng: -118.4085, name: "Los Angeles (KLAX)", color: "#00E5FF" },
+                    { lat: 39.0461, lng: -84.6621, name: "Cincinnati (KCVG)", color: "#FCA311" },
+                    { lat: 37.4602, lng: 126.4407, name: "Seoul (RKSI)", color: "#2ECC71" },
+                    { lat: 35.7647, lng: 140.3863, name: "Tokyo (RJAA)", color: "#2ECC71" },
+                    { lat: 12.9900, lng: 80.1693, name: "Chennai (VOMM)", color: "#2ECC71" },
+                    { lat: -26.1367, lng: 28.2411, name: "Johannesburg (FAOR)", color: "#2ECC71" },
+                    { lat: 32.8998, lng: -97.0403, name: "Dallas (KDFW)", color: "#2ECC71" },
+                    { lat: -0.1292, lng: -78.3575, name: "Quito (SEQM)", color: "#2ECC71" },
+                    { lat: 21.3206, lng: -157.9242, name: "Honolulu (PHNL)", color: "#2ECC71" },
+                    { lat: 49.6266, lng: 6.2115, name: "Luxembourg (ELLX)", color: "#2ECC71" },
+                    { lat: 41.9742, lng: -87.9073, name: "Chicago (KORD)", color: "#2ECC71" },
+                    { lat: 47.4502, lng: -122.3088, name: "Seattle (KSEA)", color: "#2ECC71" },
+                    { lat: 38.2731, lng: -121.9283, name: "Fairfield (KSUU)", color: "#2ECC71" },
+                    { lat: 31.1443, lng: 121.8083, name: "Shanghai (ZSPD)", color: "#2ECC71" },
+                    { lat: 52.3105, lng: 4.7683, name: "Amsterdam (EHAM)", color: "#2ECC71" },
+                    { lat: 26.4712, lng: 49.7979, name: "Dammam (OEDF)", color: "#2ECC71" },
+                    { lat: 41.6662, lng: -1.0416, name: "Zaragoza (LEZG)", color: "#2ECC71" },
+                    { lat: 39.1295, lng: -75.4659, name: "Dover (KDOV)", color: "#2ECC71" },
+                    { lat: 49.4360, lng: 7.6000, name: "Ramstein (ETAR)", color: "#2ECC71" },
+                    { lat: 22.3080, lng: 113.9185, name: "Hong Kong (VHHH)", color: "#2ECC71" },
+                    { lat: 24.5440, lng: 118.1277, name: "Xiamen (ZSAM)", color: "#2ECC71" },
+                    { lat: 34.6404, lng: -86.7731, name: "Huntsville (KHSV)", color: "#2ECC71" },
+                    { lat: 40.4675, lng: 50.0467, name: "Baku (UBBB)", color: "#2ECC71" },
+                    { lat: 13.5841, lng: 144.9247, name: "Andersen (PGUA)", color: "#2ECC71" },
+                    { lat: 26.3556, lng: 127.7675, name: "Okinawa (RODN)", color: "#2ECC71" },
+                    { lat: 29.993067, lng: 95.341812, name: "Houston (KIAH)", color: "#2ECC71" }
+                ];
+
+                const myGlobe = Globe()(container)
+                    .globeImageUrl('https://unpkg.com/three-globe/example/img/earth-night.jpg')
+                    .bumpImageUrl('https://unpkg.com/three-globe/example/img/earth-topology.png')
+                    .backgroundColor('rgba(0,0,0,0)')
+                    .htmlElementsData(hubsData)
+                    .htmlElement(d => {
+                        const el = document.createElement('div');
+                        el.innerHTML = `<div style="background: rgba(20, 33, 61, 0.85); border: 1px solid ${d.color}; color: white; padding: 4px 8px; border-radius: 6px; font-family: Inter, sans-serif; font-size: 10px; font-weight: 700; white-space: nowrap; box-shadow: 0 4px 10px rgba(0,0,0,0.5);">✈ ${d.name}</div>`;
+                        return el;
+                    });
+
+                myGlobe.controls().autoRotate = true;
+                myGlobe.controls().autoRotateSpeed = 0.5;
+                myGlobe.controls().enableZoom = true;
+
+                function resizeGlobe() {
+                    myGlobe.width(container.clientWidth);
+                    myGlobe.height(container.clientHeight);
+                }
+                window.addEventListener('resize', resizeGlobe);
+                resizeGlobe();
+            }
+        });
+    </script>
+</body>
+</html>
