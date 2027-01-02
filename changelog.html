@@ -125,33 +125,57 @@
     </footer>
 
     <script>
+        function escapeHtml(value) {
+            return String(value ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function safeHttpUrl(url) {
+            try {
+                const parsed = new URL(String(url || '').trim());
+                return parsed.protocol === 'https:' || parsed.protocol === 'http:'
+                    ? parsed.href
+                    : '';
+            } catch {
+                return '';
+            }
+        }
+
         async function loadChangelogAndApps() {
             const appsGrid = document.getElementById('connectedAppsGrid');
             const logContainer = document.getElementById('changelogContainer');
             try {
-                const res = await fetch('/api/cms?resource=changelog');
+                const res = await fetch('/api/cms?resource=changelog', { cache: 'no-store' });
                 if (!res.ok) return;
                 const data = await res.json();
 
                 const apps = Array.isArray(data.apps) ? data.apps : [];
                 if (appsGrid && apps.length) {
-                    appsGrid.innerHTML = apps.map(app => `
-                        <div class="app-card glass-panel">
-                            <div class="app-card-header">
-                                <img src="${app.logo_url}" alt="${app.name}" class="app-logo">
-                                <div class="app-title-group">
-                                    <h3 class="app-name">${app.name}</h3>
-                                    <span class="app-status">${app.status_label || 'Live'}</span>
+                    appsGrid.innerHTML = apps.map(app => {
+                        const logo = safeHttpUrl(app.logo_url);
+                        const href = safeHttpUrl(app.app_url);
+                        return `
+                            <div class="app-card glass-panel">
+                                <div class="app-card-header">
+                                    ${logo ? `<img src="${escapeHtml(logo)}" alt="${escapeHtml(app.name)}" class="app-logo">` : ''}
+                                    <div class="app-title-group">
+                                        <h3 class="app-name">${escapeHtml(app.name)}</h3>
+                                        <span class="app-status">${escapeHtml(app.status_label || 'Live')}</span>
+                                    </div>
                                 </div>
+                                <p class="app-desc">${escapeHtml(app.description || '')}</p>
+                                ${
+                                    href
+                                        ? `<a href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer" class="btn-primary glass-btn app-link-pill">Open App <i class="fa-solid fa-arrow-up-right-from-square"></i></a>`
+                                        : ''
+                                }
                             </div>
-                            <p class="app-desc">${app.description || ''}</p>
-                            ${
-                                app.app_url
-                                    ? `<a href="${app.app_url}" target="_blank" rel="noopener noreferrer" class="btn-primary glass-btn app-link-pill">Open App <i class="fa-solid fa-arrow-up-right-from-square"></i></a>`
-                                    : ''
-                            }
-                        </div>
-                    `).join('');
+                        `;
+                    }).join('');
                 }
 
                 const entries = Array.isArray(data.entries) ? data.entries : [];
@@ -162,10 +186,10 @@
                             : String(entry.items_text || '').split('\n').map(s => s.trim()).filter(Boolean);
                         return `
                             <div class="changelog-item glass-panel">
-                                <div class="changelog-date">${entry.period_label || ''}</div>
-                                <h3 class="changelog-version">${entry.title || ''}</h3>
+                                <div class="changelog-date">${escapeHtml(entry.period_label || '')}</div>
+                                <h3 class="changelog-version">${escapeHtml(entry.title || '')}</h3>
                                 <ul class="changelog-list">
-                                    ${items.map(li => `<li>${li}</li>`).join('')}
+                                    ${items.map(li => `<li>${escapeHtml(li)}</li>`).join('')}
                                 </ul>
                             </div>
                         `;
@@ -174,8 +198,17 @@
             } catch {}
         }
 
-        window.addEventListener('DOMContentLoaded', loadChangelogAndApps);
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', loadChangelogAndApps);
+        } else {
+            loadChangelogAndApps();
+        }
     </script>
     <script src="app.js"></script>
 </body>
 </html>
+```[cite: 10]
+
+If it still looks broken after deploying, check two quick things:
+* Open DevTools → Console on `/changelog.html` to see if `/api/cms?resource=changelog` returns `404`/`500` (if the table/route isn't deployed yet, your fallback cards should remain visible)[cite: 10].
+* Confirm `style.css` includes `.apps-grid` and `.changelog-container` rules so the cards aren't relying on missing classes.
