@@ -20,7 +20,7 @@ export default async function handler(req, res) {
       `SELECT *
        FROM applications
        WHERE status = $1
-       ORDER BY COALESCE(created_at, NOW()) DESC, id DESC`,
+       ORDER BY COALESCE(deleted_at, created_at, NOW()) DESC, id DESC`,
       [statusFilter]
     );
 
