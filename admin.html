@@ -41,6 +41,13 @@
         .nav-label { font-size:0.7rem; text-transform:uppercase; letter-spacing:0.9px; color:var(--gold); margin:0.9rem 0 0.4rem 0.35rem; font-weight:800; }
         .nav-item { display:flex; align-items:center; gap:0.55rem; width:100%; text-align:left; background:transparent; color:#e2e8f0; padding:0.58rem 0.72rem; border-radius:10px; margin-bottom:0.2rem; }
         .nav-item.active { background:rgba(252,163,17,0.16); color:var(--gold); }
+
+        /* Delete Reason Modal */
+        .modal-backdrop { position:fixed; inset:0; background:rgba(0,0,0,0.65); backdrop-filter:blur(4px); display:none; align-items:center; justify-content:center; z-index:200; padding:1rem; }
+        .modal-backdrop.open { display:flex; }
+        .modal-card { width:100%; max-width:440px; background:var(--navy); border:1px solid var(--border); border-radius:18px; padding:1.35rem; box-shadow:0 20px 50px rgba(0,0,0,0.45); }
+        .modal-warn { background:rgba(239,68,68,0.14); border:1px solid rgba(239,68,68,0.4); color:#fecaca; padding:0.65rem 0.8rem; border-radius:10px; font-size:0.82rem; margin-bottom:0.85rem; line-height:1.4; }
+        .modal-actions { display:flex; gap:0.55rem; justify-content:flex-end; margin-top:0.4rem; }
     </style>
 </head>
 <body>
@@ -70,6 +77,24 @@
         <button class="nav-item" data-view="exam" id="leadAdminBtn"><i class="fa-solid fa-stopwatch"></i> Exam Timer & Rules</button>
         <button class="btn-ghost" id="signOutBtn" style="width:100%; margin-top:1rem; padding:0.55rem;"><i class="fa-solid fa-right-from-bracket"></i> Sign Out</button>
     </nav>
+
+    <!-- Delete Reason Modal -->
+    <div class="modal-backdrop" id="deleteModal" role="dialog" aria-modal="true" aria-labelledby="deleteModalTitle">
+        <div class="modal-card">
+            <h2 id="deleteModalTitle" style="font-size:1.2rem; margin-bottom:0.4rem;">Move to Deleted History</h2>
+            <div class="modal-warn">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+                <strong>Warning:</strong> This removes <span id="deleteTargetLabel" style="font-weight:800;">this application</span> from active views and records it in <strong>Deleted (History)</strong> for audit proof.
+            </div>
+            <label for="deleteReasonInput" style="display:block; font-size:0.82rem; color:#cbd5e1; margin-bottom:0.35rem;">Reason for deletion (required for audit log)</label>
+            <textarea id="deleteReasonInput" rows="3" placeholder="e.g. Pilot left VA, duplicate record, inactive..." required></textarea>
+            <p id="deleteModalError" style="color:#fca5a5; font-size:0.8rem; margin:0 0 0.5rem 0; min-height:1rem;"></p>
+            <div class="modal-actions">
+                <button type="button" class="btn-ghost" id="cancelDeleteBtn" style="padding:0.55rem 0.9rem; font-size:0.85rem;">Cancel</button>
+                <button type="button" class="btn-red" id="confirmDeleteBtn" style="padding:0.55rem 1rem;"><i class="fa-solid fa-trash"></i> Confirm Delete</button>
+            </div>
+        </div>
+    </div>
 
     <section class="card" id="loginCard">
         <h2>Staff Sign In</h2>
@@ -128,12 +153,35 @@
 
     <script>
         let currentView = 'pending';
+        let pendingDeleteTarget = null;
+
         const drawer = document.getElementById('drawer');
         const backdrop = document.getElementById('backdrop');
         const toggleDrawer = (open) => { drawer.classList.toggle('open', open); backdrop.classList.toggle('open', open); };
         document.getElementById('openDrawerBtn').onclick = () => toggleDrawer(true);
         document.getElementById('closeDrawerBtn').onclick = () => toggleDrawer(false);
         backdrop.onclick = () => toggleDrawer(false);
+
+        const deleteModal = document.getElementById('deleteModal');
+        const deleteReasonInput = document.getElementById('deleteReasonInput');
+        const deleteModalError = document.getElementById('deleteModalError');
+
+        function openDeleteModal(id, label) {
+            pendingDeleteTarget = { id, label };
+            document.getElementById('deleteTargetLabel').textContent = label || `#${id}`;
+            deleteReasonInput.value = '';
+            deleteModalError.textContent = '';
+            deleteModal.classList.add('open');
+            setTimeout(() => deleteReasonInput.focus(), 50);
+        }
+
+        function closeDeleteModal() {
+            pendingDeleteTarget = null;
+            deleteModal.classList.remove('open');
+        }
+
+        document.getElementById('cancelDeleteBtn').onclick = closeDeleteModal;
+        deleteModal.addEventListener('click', (e) => { if (e.target === deleteModal) closeDeleteModal(); });
 
         document.querySelectorAll('.nav-item').forEach(btn => {
             btn.addEventListener('click', () => {
@@ -238,7 +286,9 @@
                 const res = await fetch(`/api/admin/applications?status=${encodeURIComponent(currentView)}`, { credentials:'same-origin' });
                 const data = await res.json();
                 if (!res.ok) { stack.innerHTML = `<p class="sub" style="color:#fca5a5;">${data.error || 'Failed to load.'}</p>`; return; }
-                const items = data.applications || data || [];
+                let items = data.applications || data || [];
+                // Guard against backends that ignore or mis-filter status
+                items = items.filter(app => (app.status || 'pending') === currentView);
                 if (!items.length) { stack.innerHTML = '<p class="sub">No applications in this filter.</p>'; return; }
                 stack.innerHTML = items.map(app => {
                     const st = app.status || 'pending';
@@ -247,8 +297,9 @@
                     const appliedDate = formatAppDate(app.created_at || app.applied_at || app.submitted_at);
                     const badgeClass = isDeleted ? 'badge badge-deleted' : 'badge';
                     const delBtn = !isDeleted
-                        ? `<button class="btn-icon-del" title="Move to Deleted History" onclick="deleteApplication(${app.id}, '${label}')"><i class="fa-solid fa-trash"></i></button>`
+                        ? `<button class="btn-icon-del" title="Move to Deleted History" onclick="openDeleteModal(${app.id}, '${label}')"><i class="fa-solid fa-trash"></i></button>`
                         : '';
+                    const reasonText = app.delete_reason || app.reject_reason || '';
                     return `
                     <div class="app-item">
                         <div class="app-head">
@@ -264,7 +315,7 @@
                         <div style="font-size:0.84rem;color:#cbd5e1;line-height:1.45;">
                             ID: <code>${app.lookup_code || app.id}</code> · IFC: <strong>${app.ifc_name||'—'}</strong> · Grade: <strong>${app.claimed_grade??'—'}</strong><br>
                             Discord: ${app.discord_id||'—'} · Email: ${app.email||'—'}
-                            ${app.reject_reason ? `<br><span style="color:#fca5a5;">Note: ${app.reject_reason}</span>` : ''}
+                            ${reasonText ? `<br><span style="color:#fca5a5;">${isDeleted ? 'Delete Reason' : 'Note'}: ${reasonText}</span>` : ''}
                         </div>
                         ${actionButtonsHtml(app)}
                     </div>`;
@@ -272,9 +323,19 @@
             } catch { stack.innerHTML = '<p class="sub" style="color:#fca5a5;">Network error.</p>'; }
         }
 
-        async function deleteApplication(id, label) {
-            if (!confirm(`⚠️ Warning: Move application for "${label}" to Deleted history?\n\nThis will remove it from active views.`)) return;
+        document.getElementById('confirmDeleteBtn').addEventListener('click', async () => {
+            if (!pendingDeleteTarget) return;
+            const reason = deleteReasonInput.value.trim();
+            if (!reason) {
+                deleteModalError.textContent = 'Please enter a reason before deleting.';
+                deleteReasonInput.focus();
+                return;
+            }
+            const { id } = pendingDeleteTarget;
             const notice = document.getElementById('actionNotice');
+            const confirmBtn = document.getElementById('confirmDeleteBtn');
+            confirmBtn.disabled = true;
+            deleteModalError.textContent = '';
             notice.style.color = '#e2e8f0';
             notice.textContent = 'Moving to Deleted history...';
             try {
@@ -282,24 +343,35 @@
                     method: 'POST',
                     credentials: 'same-origin',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ id, status: 'deleted', reject_reason: 'Deleted by admin', send_webhook: false })
+                    body: JSON.stringify({
+                        id,
+                        status: 'deleted',
+                        delete_reason: reason,
+                        reject_reason: reason,
+                        send_webhook: false
+                    })
                 });
                 const raw = await res.text();
                 let data = {};
                 try { data = JSON.parse(raw); } catch {}
                 if (!res.ok) {
+                    deleteModalError.textContent = data.error || `Error ${res.status}: ${raw.slice(0,120)}`;
                     notice.style.color = '#fca5a5';
-                    notice.textContent = data.error || `Error ${res.status}: ${raw.slice(0,120)}`;
+                    notice.textContent = data.error || 'Could not delete record.';
+                    confirmBtn.disabled = false;
                     return;
                 }
+                closeDeleteModal();
                 notice.style.color = '#4ade80';
                 notice.textContent = 'Moved to Deleted history.';
                 loadApplications();
             } catch (err) {
-                notice.style.color = '#fca5a5';
-                notice.textContent = `Network error: ${err.message}`;
+                deleteModalError.textContent = `Network error: ${err.message}`;
+                confirmBtn.disabled = false;
+            } finally {
+                confirmBtn.disabled = false;
             }
-        }
+        });
 
         async function decide(id, status) {
             const notice = document.getElementById('actionNotice');
