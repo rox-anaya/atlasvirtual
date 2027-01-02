@@ -1,33 +1,65 @@
-async function loadCodesharePartners() {
-    const list = document.getElementById('partnersList');
-    if (!list) return;
-    try {
-        const res = await fetch('/api/cms?resource=codeshare');
-        if (!res.ok) return;
-        const data = await res.json();
-        const partners = Array.isArray(data.partners) ? data.partners : [];
-        if (!partners.length) return;
+<script>
+    function escapeHtml(value) {
+        return String(value ?? '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+    }
 
-        list.innerHTML = partners.map(p => `
-            <div class="glass-panel partner-card" onclick="togglePartner(this)" data-name="${String(p.name || '').toLowerCase()}">
-                <div class="partner-main-row">
-                    <div class="partner-left-group">
-                        <img src="${p.logo_url}" alt="${p.name}">
-                        <div class="partner-text-stack">
-                            <h3 class="aircraft-name" style="margin: 0; font-size: 1.05rem;">${p.name}</h3>
-                            <span style="font-size: 0.75rem; font-weight: 700; color: #B5651D; text-transform: uppercase; letter-spacing: 0.5px;">${p.status_label || 'Active Partner'}</span>
+    function safeHttpUrl(url) {
+        try {
+            const parsed = new URL(String(url || '').trim());
+            return parsed.protocol === 'https:' || parsed.protocol === 'http:'
+                ? parsed.href
+                : '';
+        } catch {
+            return '';
+        }
+    }
+
+    async function loadCodesharePartners() {
+        const list = document.getElementById('partnersList');
+        if (!list) return;
+        try {
+            const res = await fetch('/api/cms?resource=codeshare', { cache: 'no-store' });
+            if (!res.ok) return;
+            const data = await res.json();
+            const partners = Array.isArray(data.partners) ? data.partners : [];
+            if (!partners.length) return;
+
+            list.innerHTML = partners.map(p => {
+                const logo = safeHttpUrl(p.logo_url);
+                const nameText = escapeHtml(p.name || '');
+                const statusText = escapeHtml(p.status_label || 'Active Partner');
+                const noteText = escapeHtml(p.region_note || '');
+                return `
+                    <div class="glass-panel partner-card" onclick="togglePartner(this)" data-name="${escapeHtml(String(p.name || '').toLowerCase())}">
+                        <div class="partner-main-row">
+                            <div class="partner-left-group">
+                                ${logo ? `<img src="${escapeHtml(logo)}" alt="${nameText}">` : ''}
+                                <div class="partner-text-stack">
+                                    <h3 class="aircraft-name" style="margin: 0; font-size: 1.05rem;">${nameText}</h3>
+                                    <span style="font-size: 0.75rem; font-weight: 700; color: #B5651D; text-transform: uppercase; letter-spacing: 0.5px;">${statusText}</span>
+                                </div>
+                            </div>
+                            <div class="partner-right-group">
+                                <i class="fa-solid fa-plus partner-icon-toggle" style="color: #14213D; font-size: 1.1rem;"></i>
+                            </div>
+                        </div>
+                        <div class="partner-details">
+                            <p style="color: #4A5568; font-size: 0.9rem; margin: 0;">${noteText}</p>
                         </div>
                     </div>
-                    <div class="partner-right-group">
-                        <i class="fa-solid fa-plus partner-icon-toggle" style="color: #14213D; font-size: 1.1rem;"></i>
-                    </div>
-                </div>
-                <div class="partner-details">
-                    <p style="color: #4A5568; font-size: 0.9rem; margin: 0;">${p.region_note}</p>
-                </div>
-            </div>
-        `).join('');
-    } catch {}
-}
+                `;
+            }).join('');
+        } catch {}
+    }
 
-window.addEventListener('DOMContentLoaded', loadCodesharePartners);
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', loadCodesharePartners);
+    } else {
+        loadCodesharePartners();
+    }
+</script>
