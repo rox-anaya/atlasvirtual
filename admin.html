@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Atlas Virtual — Admin Control</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
@@ -18,14 +18,16 @@
         h2 { margin:0 0 0.3rem 0; color:var(--gold); font-size:1.4rem; }
         .sub { margin:0 0 0.9rem 0; color:var(--muted); font-size:0.86rem; }
         input, select, textarea { width:100%; padding:0.68rem 0.85rem; border-radius:10px; border:1px solid rgba(255,255,255,0.16); background:rgba(255,255,255,0.06); color:var(--text); font-size:0.9rem; margin-bottom:0.6rem; }
-        button { cursor:pointer; border:none; border-radius:10px; font-weight:700; }
+        button { cursor:pointer; border:none; border-radius:10px; font-weight:700; display:inline-flex; align-items:center; justify-content:center; gap:0.35rem; }
         .btn-gold { background:var(--gold); color:var(--navy); width:100%; padding:0.7rem 1rem; }
-        .btn-ghost { background:rgba(255,255,255,0.08); color:#fff; border:1px solid rgba(255,255,255,0.15); padding:0.28rem 0.55rem; font-size:0.75rem; }
+        .btn-ghost { background:rgba(255,255,255,0.08); color:#fff; border:1px solid rgba(255,255,255,0.15); padding:0.32rem 0.6rem; font-size:0.76rem; }
         .btn-green { background:#22c55e; color:#052e16; padding:0.58rem 0.9rem; }
         .btn-blue { background:#3b82f6; color:#fff; padding:0.58rem 0.9rem; }
         .btn-red { background:#ef4444; color:#fff; padding:0.58rem 0.9rem; }
-        .btn-icon-del { background:rgba(239,68,68,0.18); color:#fca5a5; border:1px solid rgba(239,68,68,0.45); width:28px; height:28px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; font-size:0.72rem; transition:background 0.15s; }
+        .btn-amber { background:rgba(252,163,17,0.16); color:var(--gold); border:1px solid rgba(252,163,17,0.45); padding:0.52rem 0.85rem; font-size:0.84rem; }
+        .btn-icon-del { background:rgba(239,68,68,0.18); color:#fca5a5; border:1px solid rgba(239,68,68,0.45); width:28px; height:28px; border-radius:50%; font-size:0.72rem; transition:background 0.15s; }
         .btn-icon-del:hover { background:#ef4444; color:#fff; }
+        .btn-copy-inline { background:rgba(255,255,255,0.08); color:#e2e8f0; border:1px solid rgba(255,255,255,0.16); padding:0.12rem 0.42rem; font-size:0.7rem; border-radius:6px; margin-left:0.35rem; }
         .stack { display:flex; flex-direction:column; gap:0.85rem; }
         .app-item { background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.12); border-radius:14px; padding:1rem; }
         .app-head { display:flex; justify-content:space-between; align-items:flex-start; gap:0.6rem; margin-bottom:0.5rem; }
@@ -34,14 +36,13 @@
         .app-head-right { display:flex; align-items:center; gap:0.4rem; flex-shrink:0; }
         .badge { font-size:0.7rem; font-weight:800; padding:0.22rem 0.58rem; border-radius:999px; text-transform:uppercase; background:rgba(252,163,17,0.2); color:var(--gold); border:1px solid var(--gold); white-space:nowrap; }
         .badge-deleted { background:rgba(239,68,68,0.18); color:#fca5a5; border-color:rgba(239,68,68,0.5); }
-        .actions { display:flex; flex-wrap:wrap; justify-content:center; gap:0.5rem; margin-top:0.5rem; }
+        .actions { display:flex; flex-wrap:wrap; justify-content:center; gap:0.5rem; margin-top:0.55rem; }
         .backdrop { position:fixed; inset:0; background:rgba(0,0,0,0.45); display:none; z-index:90; }
         .drawer { position:fixed; top:0; left:-290px; bottom:0; width:270px; background:var(--navy); border-right:1px solid var(--border); padding:1.2rem; transition:left 0.22s ease; z-index:100; overflow-y:auto; }
         .drawer.open { left:0; } .backdrop.open { display:block; }
         .nav-label { font-size:0.7rem; text-transform:uppercase; letter-spacing:0.9px; color:var(--gold); margin:0.9rem 0 0.4rem 0.35rem; font-weight:800; }
-        .nav-item { display:flex; align-items:center; gap:0.55rem; width:100%; text-align:left; background:transparent; color:#e2e8f0; padding:0.58rem 0.72rem; border-radius:10px; margin-bottom:0.2rem; }
+        .nav-item { display:flex; align-items:center; gap:0.55rem; width:100%; justify-content:flex-start; text-align:left; background:transparent; color:#e2e8f0; padding:0.58rem 0.72rem; border-radius:10px; margin-bottom:0.2rem; }
         .nav-item.active { background:rgba(252,163,17,0.16); color:var(--gold); }
-
         .modal-backdrop { position:fixed; inset:0; background:rgba(0,0,0,0.65); backdrop-filter:blur(4px); display:none; align-items:center; justify-content:center; z-index:200; padding:1rem; }
         .modal-backdrop.open { display:flex; }
         .modal-card { width:100%; max-width:440px; background:var(--navy); border:1px solid var(--border); border-radius:18px; padding:1.35rem; box-shadow:0 20px 50px rgba(0,0,0,0.45); }
@@ -260,6 +261,14 @@
             return String(val ?? '').replace(/&/g, '&amp;').replace(/'/g, '&#39;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
         }
 
+        function copyCode(code) {
+            if (!code) return;
+            navigator.clipboard?.writeText(code).catch(() => {});
+            const notice = document.getElementById('actionNotice');
+            notice.style.color = '#fcd34d';
+            notice.textContent = `Copied Request ID: ${code}`;
+        }
+
         function formatAppDate(dateStr) {
             if (!dateStr) return '—';
             const d = new Date(dateStr);
@@ -283,6 +292,7 @@
                         <button class="btn-green" onclick="decide(${app.id},'accepted')"><i class="fa-solid fa-check"></i> Approve</button>
                         <button class="btn-blue" onclick="decide(${app.id},'on_hold')"><i class="fa-solid fa-pause"></i> Hold</button>
                         <button class="btn-red" onclick="decide(${app.id},'rejected')"><i class="fa-solid fa-xmark"></i> Reject</button>
+                        <button class="btn-amber" onclick="regenerateCode(${app.id})"><i class="fa-solid fa-key"></i> Regenerate Code</button>
                     </div>`;
             }
             if (st === 'on_hold') {
@@ -291,6 +301,13 @@
                     <div class="actions">
                         <button class="btn-green" onclick="decide(${app.id},'accepted')"><i class="fa-solid fa-check"></i> Approve</button>
                         <button class="btn-red" onclick="decide(${app.id},'rejected')"><i class="fa-solid fa-xmark"></i> Reject</button>
+                        <button class="btn-amber" onclick="regenerateCode(${app.id})"><i class="fa-solid fa-key"></i> Regenerate Code</button>
+                    </div>`;
+            }
+            if (st === 'rejected') {
+                return `
+                    <div class="actions">
+                        <button class="btn-amber" onclick="decide(${app.id},'pending')"><i class="fa-solid fa-rotate-left"></i> Revert to Pending</button>
                     </div>`;
             }
             return '';
@@ -309,7 +326,8 @@
                 stack.innerHTML = items.map(app => {
                     const st = app.status || 'pending';
                     const isDeleted = st === 'deleted';
-                    const label = escapeAttr(app.pilot_name || app.lookup_code || app.id);
+                    const code = app.lookup_code || String(app.id);
+                    const label = escapeAttr(app.pilot_name || code);
                     const appliedDate = formatAppDate(app.created_at || app.applied_at || app.submitted_at);
                     const badgeClass = isDeleted ? 'badge badge-deleted' : 'badge';
                     const delBtn = !isDeleted
@@ -321,7 +339,7 @@
                     <div class="app-item">
                         <div class="app-head">
                             <div class="app-head-left">
-                                <strong>${app.pilot_name || 'Pilot'}</strong>
+                                <strong>${escapeAttr(app.pilot_name || 'Pilot')}</strong>
                                 <span class="app-date">${appliedDate}</span>
                             </div>
                             <div class="app-head-right">
@@ -329,16 +347,44 @@
                                 ${delBtn}
                             </div>
                         </div>
-                        <div style="font-size:0.84rem;color:#cbd5e1;line-height:1.45;">
-                            ID: <code>${app.lookup_code || app.id}</code> · IFC: <strong>${app.ifc_name||'—'}</strong> · Grade: <strong>${app.claimed_grade??'—'}</strong><br>
-                            Discord: ${app.discord_id||'—'} · Email: ${app.email||'—'}
-                            ${reasonText ? `<br><span style="color:#fca5a5;">${isDeleted ? 'Delete Reason' : 'Note'}: ${reasonText}</span>` : ''}
+                        <div style="font-size:0.84rem;color:#cbd5e1;line-height:1.5;">
+                            Request ID: <code>${escapeAttr(code)}</code>
+                            <button type="button" class="btn-copy-inline" onclick="copyCode('${escapeAttr(code)}')"><i class="fa-regular fa-copy"></i> Copy</button>
+                            · IFC: <strong>${escapeAttr(app.ifc_name||'—')}</strong> · Grade: <strong>${app.claimed_grade??'—'}</strong><br>
+                            Discord: ${escapeAttr(app.discord_id||'—')} · Email: ${escapeAttr(app.email||'—')}
+                            ${reasonText ? `<br><span style="color:#fca5a5;">${isDeleted ? 'Delete Reason' : 'Note'}: ${escapeAttr(reasonText)}</span>` : ''}
                             ${deletedStamp}
                         </div>
                         ${actionButtonsHtml(app)}
                     </div>`;
                 }).join('');
             } catch { stack.innerHTML = '<p class="sub" style="color:#fca5a5;">Network error.</p>'; }
+        }
+
+        async function regenerateCode(id) {
+            const notice = document.getElementById('actionNotice');
+            notice.style.color = '#e2e8f0';
+            notice.textContent = 'Generating new Request ID...';
+            try {
+                const res = await fetch('/api/admin/decision', {
+                    method: 'POST',
+                    credentials: 'same-origin',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ id, action: 'regenerate_code' })
+                });
+                const data = await res.json();
+                if (!res.ok) {
+                    notice.style.color = '#fca5a5';
+                    notice.textContent = data.error || 'Could not regenerate code.';
+                    return;
+                }
+                notice.style.color = '#4ade80';
+                notice.textContent = `New Request ID issued: ${data.application?.lookup_code || ''}`;
+                loadApplications();
+            } catch (err) {
+                notice.style.color = '#fca5a5';
+                notice.textContent = `Network error: ${err.message}`;
+            }
         }
 
         document.getElementById('confirmDeleteBtn').addEventListener('click', async () => {
