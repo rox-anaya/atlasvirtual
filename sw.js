@@ -1,10 +1,8 @@
-const CACHE_NAME = 'atlas-virtual-v9';
+const CACHE_NAME = 'atlas-virtual-v10';
 const urlsToCache = [
   '/',
   '/index.html',
   '/apply.html',
-  '/style.css',
-  '/app.js',
   '/manifest.json'
 ];
 
@@ -30,21 +28,26 @@ self.addEventListener('fetch', event => {
     return;
   }
 
-  // Network-first for HTML pages so deploys show up immediately
-  if (req.mode === 'navigate' || url.pathname.endsWith('.html')) {
+  const isHtml = req.mode === 'navigate' || url.pathname.endsWith('.html');
+  const isCodeAsset = url.pathname.endsWith('.css') || url.pathname.endsWith('.js');
+
+  // Network-first for HTML, CSS, and JS so deploys apply immediately
+  if (isHtml || isCodeAsset) {
     event.respondWith(
       fetch(req)
         .then(res => {
-          const copy = res.clone();
-          caches.open(CACHE_NAME).then(cache => cache.put(req, copy));
+          if (res && res.status === 200) {
+            const copy = res.clone();
+            caches.open(CACHE_NAME).then(cache => cache.put(req, copy));
+          }
           return res;
         })
-        .catch(() => caches.match(req).then(cached => cached || caches.match('/index.html')))
+        .catch(() => caches.match(req).then(cached => cached || (isHtml ? caches.match('/index.html') : null)))
     );
     return;
   }
 
-  // Cache-first with network fallback for static assets
+  // Cache-first with network fallback for images/media/manifest
   event.respondWith(
     caches.match(req).then(cached => {
       if (cached) return cached;
