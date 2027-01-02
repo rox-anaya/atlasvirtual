@@ -1,13 +1,11 @@
-import pg from 'pg';
-
-const pool = new pg.Pool({
-  connectionString: process.env.DATABASE_URL,
-  ssl: { rejectUnauthorized: false },
-});
+import { pool, requireStaff } from './_auth.js';
 
 const VALID_FILTERS = new Set(['pending', 'accepted', 'on_hold', 'rejected', 'deleted']);
 
 export default async function handler(req, res) {
+  const staff = requireStaff(req, res, ['owner', 'admin', 'reviewer', 'coo', 'cao']);
+  if (!staff) return;
+
   if (req.method !== 'GET') {
     return res.status(405).json({ error: 'Method not allowed' });
   }
